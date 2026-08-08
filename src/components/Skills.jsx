@@ -4,20 +4,20 @@ import { motion } from 'framer-motion';
 const Skills = () => {
   const skillCategories = [
     {
-      title: 'Languages',
-      skills: ['C', 'C++', 'JavaScript', 'TypeScript', 'Java', 'SQL', 'HTML', 'CSS', 'PHP']
-    },
-    {
       title: 'Frontend & Frameworks',
-      skills: ['React.js', 'Next.js', 'Tailwind CSS', 'GSAP', 'Framer Motion']
+      skills: ['React.js', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS']
     },
     {
-      title: 'Backend & Tools',
-      skills: ['Node.js','SQL', 'Git']
+      title: 'Languages',
+      skills: ['C', 'C++', 'JavaScript', 'Java',]
+    },
+    {
+      title: 'Backend & Database',
+      skills: ['Node.js', 'SQL', "Mongodb"]
     },
     {
       title: 'Design',
-      skills: ['Figma', 'UI/UX', 'CANVA',]
+      skills: ['Figma', 'UI/UX', 'CANVA', "vs code"]
     }
   ];
 
@@ -31,11 +31,11 @@ const Skills = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       scale: 1,
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } 
+      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
     }
   };
 
@@ -50,11 +50,11 @@ const Skills = () => {
           </div>
           <h2 className="text-5xl md:text-6xl font-black tracking-tighter">TECHNICAL <span className="text-brand-emerald">ARSENAL</span></h2>
         </div>
-        
+
         <div className="grid md:grid-rows-2 lg:grid-rows-4 gap-12">
           {skillCategories.map((category, idx) => (
-            <motion.div 
-              key={idx} 
+            <motion.div
+              key={idx}
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -67,8 +67,8 @@ const Skills = () => {
                   <motion.span
                     key={sIdx}
                     variants={itemVariants}
-                    whileHover={{ 
-                      y: -5, 
+                    whileHover={{
+                      y: -5,
                       scale: 1.05,
                       backgroundColor: "rgba(16, 185, 129, 0.15)",
                       borderColor: "rgba(16, 185, 129, 0.5)",

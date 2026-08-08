@@ -7,7 +7,7 @@ const CustomCursor = () => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springConfig = { damping: 30, stiffness: 450 };
+  const springConfig = { damping: 35, stiffness: 750 };
   const cursorX = useSpring(mouseX, springConfig);
   const cursorY = useSpring(mouseY, springConfig);
 
@@ -66,7 +66,7 @@ const CustomCursor = () => {
           translateX: "-50%",
           translateY: "-50%",
         }}
-        transition={{ type: 'spring', damping: 20, stiffness: 150 }}
+        transition={{ type: 'spring', damping: 22, stiffness: 250 }}
       />
 
       {/* Subtle Glow */}
