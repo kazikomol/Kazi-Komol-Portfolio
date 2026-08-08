@@ -68,9 +68,12 @@ const Contact = () => {
             <span className="block overflow-hidden">
               <span className="block">LET'S BUILD</span>
             </span>
-            <span className="block overflow-hidden text-stroke italic">
+
+            {/* Hollow / Border-only text */}
+            <span className="block overflow-hidden text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.3)] italic">
               <span className="block">SOMETHING</span>
             </span>
+
             <span className="block overflow-hidden text-brand-emerald">
               <span className="block">GREAT.</span>
             </span>
@@ -81,23 +84,27 @@ const Contact = () => {
               <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2">Email Me</p>
               <h3 className="text-2xl md:text-3xl font-bold group-hover:text-brand-emerald transition-colors duration-300">kazikomol2@gmail.com</h3>
             </div>
-            
+
             <div className="group interactive cursor-pointer w-fit">
               <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2">Call Me</p>
               <h3 className="text-2xl md:text-3xl font-bold group-hover:text-brand-emerald transition-colors duration-300">+8801952299873</h3>
             </div>
           </div>
 
-          <div className="flex gap-8 pt-12 border-t border-white/5">
-            {['LinkedIn', 'GitHub', 'Instagram'].map((social) => (
-              <a key={social} href="#" className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 hover:text-brand-emerald transition-colors interactive">
-                {social}
-              </a>
-            ))}
+          {/* Social Media Links Section with Section Title */}
+          <div className="pt-12 border-t border-white/5 space-y-4">
+            <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Social Profiles</p>
+            <div className="flex gap-8">
+              {['LinkedIn', 'GitHub', 'Instagram'].map((social) => (
+                <a key={social} href="#" className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 hover:text-brand-emerald transition-colors interactive">
+                  {social}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-        
-        <motion.div 
+
+        <motion.div
           variants={formVariants}
           initial="hidden"
           whileInView="visible"
@@ -134,7 +141,7 @@ const Contact = () => {
                 rows="4"
               ></textarea>
             </motion.div>
-            
+
             <motion.div variants={itemVariants} className="pt-6">
               <Magnetic>
                 <button
@@ -153,8 +160,8 @@ const Contact = () => {
       </div>
 
       {/* Dynamic Background Glow */}
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           x: [0, 100, 0],
           y: [0, -50, 0],
         }}

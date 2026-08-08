@@ -1,171 +1,176 @@
-import React, { useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import profileImg from '../assets/komol2.png';
+
+const Typewriter = ({ words }) => {
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [reverse, setReverse] = useState(false);
+  const [blink, setBlink] = useState(true);
+
+  // Blinking cursor toggle
+  useEffect(() => {
+    const cursorInterval = setInterval(() => {
+      setBlink((prev) => !prev);
+    }, 500);
+    return () => clearInterval(cursorInterval);
+  }, []);
+
+  // Typing logic
+  useEffect(() => {
+    if (subIndex === words[index].length + 1 && !reverse) {
+      const timeout = setTimeout(() => {
+        setReverse(true);
+      }, 1800);
+      return () => clearTimeout(timeout);
+    }
+
+    if (subIndex === 0 && reverse) {
+      setReverse(false);
+      setIndex((prev) => (prev + 1) % words.length);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      setSubIndex((prev) => prev + (reverse ? -1 : 1));
+    }, reverse ? 40 : 70);
+
+    return () => clearTimeout(timeout);
+  }, [subIndex, index, reverse, words]);
+
+  return (
+    <div className="inline-flex items-center min-h-[2.5rem] text-gray-300 text-lg md:text-2xl font-medium tracking-wide">
+      <span>{words[index].substring(0, subIndex)}</span>
+      <span className={`text-brand-emerald font-semibold ml-1 text-xl md:text-2xl ${blink ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100`}>
+        |
+      </span>
+    </div>
+  );
+};
 
 const Hero = () => {
   const containerRef = useRef(null);
-  const imageRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
   const ctaRef = useRef(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-
-  // Mouse tilt effect
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [5, -5]), { damping: 25, stiffness: 300 });
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-5, 5]), { damping: 25, stiffness: 300 });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-      // Split text animation for title
-      const titleWords = titleRef.current.querySelectorAll('.word');
-      
-      tl.from(titleWords, {
-        y: 100,
+      tl.from('.hero-title-word', {
+        y: 80,
         opacity: 0,
         rotateX: -45,
-        stagger: 0.1,
-        duration: 1.2,
-        delay: 0.8
+        stagger: 0.15,
+        duration: 1.0
       })
-      .from(subtitleRef.current, {
-        y: 30,
-        opacity: 0,
-        filter: "blur(10px)",
-        duration: 1
-      }, "-=0.8")
-      .from(ctaRef.current, {
-        scaleX: 0,
-        transformOrigin: "left",
-        duration: 0.8
-      }, "-=0.6")
-      .from(".cta-text", {
-        opacity: 0,
-        x: -20,
-        duration: 0.5
-      }, "-=0.3")
-      .from(".hero-image-container", {
-        scale: 0.9,
-        opacity: 0,
-        duration: 1.5,
-        ease: "expo.out"
-      }, "-=1.2");
-    });
+        .from('.hero-designation', {
+          y: -20,
+          opacity: 0,
+          duration: 0.8
+        }, '-=0.5')
+        .from(subtitleRef.current, {
+          y: 20,
+          opacity: 0,
+          duration: 0.8
+        }, '-=0.5')
+        .from(ctaRef.current, {
+          y: 30,
+          opacity: 0,
+          duration: 0.8
+        }, '-=0.5');
+    }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
-  const handleMouseMove = (e) => {
-    if (!imageRef.current) return;
-    const rect = imageRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width);
-    mouseY.set((e.clientY - rect.top) / rect.height);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0.5);
-    mouseY.set(0.5);
-  };
+  const titles = [
+    'Computer Science & Engg. Student',
+    'Tech Enthusiast',
+    'Full Stack Developer',
+    'Problem Solver'
+  ];
 
   return (
-    <header ref={containerRef} className="relative min-h-screen flex items-center pt-20 px-6 overflow-hidden">
-      <motion.div style={{ y, opacity, scale }} className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center w-full relative z-10">
-        <div className="flex flex-col">
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-brand-emerald font-bold tracking-[0.2em] uppercase text-[10px] mb-6 flex items-center gap-3"
+    <header
+      ref={containerRef}
+      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-12 overflow-hidden"
+    >
+      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center relative z-10">
+
+        {/* Name Title */}
+        <h1 ref={titleRef} className="text-[clamp(3.2rem,8vw,6.5rem)] font-black leading-[0.95] tracking-tighter mb-4 perspective-1000">
+          <span className="hero-title-word inline-block mr-4">KAZI</span>
+          <span className="hero-title-word inline-block text-brand-emerald">KOMOL</span>
+        </h1>
+
+        {/* Designation Badge */}
+        <h2 className="hero-designation text-brand-emerald font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-6 flex items-center gap-3">
+          <span className="w-6 h-[1px] bg-brand-emerald/50"></span>
+          FULL STACK DEVELOPER
+          <span className="w-6 h-[1px] bg-brand-emerald/50"></span>
+        </h2>
+
+        {/* Dynamic Typewriter Animation */}
+        <div ref={subtitleRef} className="mb-10 min-h-[3.5rem] flex items-center justify-center">
+          <Typewriter words={titles} />
+        </div>
+        <p ref={subtitleRef} className="text-gray-400 text-lg md:text-xl max-w-lg mb-12 leading-relaxed">
+          Crafting immersive digital experiences through <span className="text-white italic">motion</span>,
+          high-performance code, and <span className="text-white italic">purposeful</span> design.
+        </p>
+
+        {/* CTA Buttons */}
+        <div ref={ctaRef} className="flex flex-wrap items-center justify-center gap-5">
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            href="#contact"
+            className="interactive group relative px-8 py-4 bg-brand-emerald text-brand-dark rounded-full font-bold text-sm uppercase tracking-widest overflow-hidden shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-all duration-300"
           >
-            <span className="w-8 h-[1px] bg-brand-emerald/50"></span>
-            Open For New Projects
-          </motion.p>
-          
-          <h1 ref={titleRef} className="text-[clamp(3.5rem,8vw,6rem)] font-black leading-[0.9] tracking-tighter mb-8 perspective-1000">
-            <div className="overflow-hidden inline-block mr-4">
-              <span className="word inline-block">KAZI</span>
-            </div>
-            <div className="overflow-hidden inline-block text-brand-emerald">
-              <span className="word inline-block">KOMOL</span>
-            </div>
-          </h1>
-
-          <p ref={subtitleRef} className="text-gray-400 text-lg md:text-xl max-w-lg mb-12 leading-relaxed">
-            Crafting immersive digital experiences through <span className="text-white italic">motion</span>, 
-            high-performance code, and <span className="text-white italic">purposeful</span> design.
-          </p>
-
-          <div className="flex items-center space-x-8 group interactive cursor-pointer w-fit">
-            <div className="relative">
-              <div ref={ctaRef} className="w-16 h-[2px] bg-brand-emerald group-hover:w-24 transition-all duration-500 ease-expo"></div>
-            </div>
-            <span className="cta-text text-sm uppercase tracking-[0.3em] font-bold group-hover:text-brand-emerald transition-colors duration-300">
-              Explore Portfolio
+            <span className="relative z-10 flex items-center gap-2">
+              Contact Me
+              <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
             </span>
-          </div>
-        </div>
+          </motion.a>
 
-        <div className="hero-image-container relative">
-          <motion.div 
-            ref={imageRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{ rotateX, rotateY, perspective: 1000 }}
-            className="aspect-[4/5] bg-brand-card rounded-2xl overflow-hidden relative group border border-white/10 hover:border-brand-emerald/30 shadow-2xl transition-colors duration-500"
-          >
-            {/* Spotlight Overlay */}
-            <motion.div 
-              className="absolute inset-0 z-20 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100"
-              style={{
-                background: `radial-gradient(circle at calc(var(--mouse-x, 0.5) * 100%) calc(var(--mouse-y, 0.5) * 100%), rgba(16, 185, 129, 0.15), transparent 40%)`
-              }}
-            />
-            
-            <motion.img
-              style={{ translateZ: 50 }}
-              alt="Kazi Komol"
-              className="w-full h-full object-cover scale-110 group-hover:scale-105 transition-transform duration-1000 ease-out grayscale group-hover:grayscale-0"
-              src={profileImg}
-            />
-            
-            {/* Glassy overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80 pointer-events-none z-10"></div>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              to="/resume"
+              className="interactive group relative px-8 py-4 border border-white/20 hover:border-brand-emerald/60 text-white rounded-full font-bold text-sm uppercase tracking-widest overflow-hidden transition-all duration-300 hover:bg-brand-emerald/10 block"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                Resume
+                <svg className="w-4 h-4 transform group-hover:translate-y-[-2px] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </span>
+            </Link>
           </motion.div>
-
-          {/* Decorative floating elements */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-brand-emerald/10 rounded-full blur-[80px] -z-10 animate-pulse"></div>
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-500/10 rounded-full blur-[80px] -z-10 animate-pulse" style={{ animationDelay: '2s' }}></div>
         </div>
-      </motion.div>
 
-      {/* Floating particles */}
+      </div>
+
+      {/* Floating particles background effect */}
       <div className="absolute inset-0 pointer-events-none z-0">
         {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-brand-emerald/20 rounded-full"
-            initial={{ 
-              x: Math.random() * 100 + "%", 
-              y: Math.random() * 100 + "%" 
+            initial={{
+              x: Math.random() * 100 + "%",
+              y: Math.random() * 100 + "%"
             }}
-            animate={{ 
+            animate={{
               y: [null, "-100vh"],
               opacity: [0, 1, 0]
             }}
-            transition={{ 
-              duration: Math.random() * 20 + 10, 
+            transition={{
+              duration: Math.random() * 20 + 10,
               repeat: Infinity,
               ease: "linear",
               delay: Math.random() * 5
