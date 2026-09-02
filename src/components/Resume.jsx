@@ -1,9 +1,9 @@
-import React from 'react';
+
 import { motion } from 'framer-motion';
 import Magnetic from './Magnetic';
 
 const Resume = () => {
-  const downloadUrl = "https://docs.google.com/document/d/1-qZgROMk5eIhMfjm5JyPMZaWVrRvceexWzdLeqV9Fs0/export?format=pdf";
+  const downloadUrl = "https://docs.google.com/document/d/1PtCTAAwA2KntxrKckXYHqmuxDzRJ-X3RmyueCPc-nrM/export?format=pdf";
 
   const containerVariants = {
     hidden: { opacity: 0 },
