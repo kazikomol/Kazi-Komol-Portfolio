@@ -87,10 +87,10 @@ const Hero = () => {
   }, []);
 
   const titles = [
-    'Computer Science & Engg. Student',
-    'Tech Enthusiast',
+    '4th-Year CSE Student at UIU',
     'Full Stack Developer',
-    'Problem Solver'
+    'UI/UX Designer',
+    'Event & Operations Lead'
   ];
 
   return (
@@ -109,7 +109,7 @@ const Hero = () => {
         {/* Designation Badge */}
         <h2 className="hero-designation text-brand-emerald font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-6 flex items-center gap-3">
           <span className="w-6 h-[1px] bg-brand-emerald/50"></span>
-          FULL STACK DEVELOPER
+          FULL STACK DEVELOPER & UI/UX DESIGNER
           <span className="w-6 h-[1px] bg-brand-emerald/50"></span>
         </h2>
 
@@ -118,8 +118,8 @@ const Hero = () => {
           <Typewriter words={titles} />
         </div>
         <p ref={subtitleRef} className="text-gray-400 text-lg md:text-xl max-w-lg mb-12 leading-relaxed">
-          Crafting immersive digital experiences through <span className="text-white italic">motion</span>,
-          high-performance code, and <span className="text-white italic">purposeful</span> design.
+          I build full-stack web applications and design user-friendly interfaces.
+          Currently seeking my <span className="text-white italic">first internship</span> in Dhaka or remote.
         </p>
 
         {/* CTA Buttons */}

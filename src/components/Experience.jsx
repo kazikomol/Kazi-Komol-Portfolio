@@ -39,9 +39,10 @@ const Experience = () => {
       { date: '2020', title: 'SECONDARY SCHOOL CERTIFICATE', org: 'Banani Bidyaniketan School' },
     ],
     volunteer: [
-      { date: '2025 - Present', title: 'Co-Head Of Events', org: 'UIU App Forum' },
-      { date: '2024 - 2025', title: 'Jnr Executive', org: 'UIU App Forum' },
-      { date: '2025', title: 'Campus Ambasador', org: 'UIU CSE Fest 2025' },
+      { date: 'Oct 2025 - Present', title: 'Co-Head of Event & Operations', org: 'UIU APP Forum', desc: 'Leading volunteer teams, planning large university events, and coordinating external partners including Robi Axiata PLC/bdapps and Banglalink/hSenid Mobile.' },
+      { date: 'Jul 2024 - Sep 2025', title: 'Junior Executive', org: 'UIU APP Forum', desc: 'Supported event operations, guest and partner communication, and cross-team execution.' },
+      { date: '2025', title: 'Campus Ambassador', org: 'UIU CSE FEST 2025', desc: 'Promoted the fest on campus and through social media to drive student engagement.' },
+      { date: 'Volunteer', title: 'Event Volunteer', org: 'UIU CSE Project Show', desc: 'Helped run project show events and supported participating student teams.' },
     ]
   };
 
@@ -54,10 +55,10 @@ const Experience = () => {
             <span className="text-brand-emerald uppercase tracking-[0.3em] text-[10px] font-bold">The Journey</span>
             <span className="w-12 h-[1px] bg-brand-emerald"></span>
           </div>
-          <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase">CAREER <span className="text-brand-emerald">&</span> GROWTH</h2>
+          <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase">MY <span className="text-brand-emerald">JOURNEY</span></h2>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-20">
+        <div className="grid lg:grid-cols-2 gap-20">
           {/* Education */}
           <div className="space-y-16">
             <h3 className="text-sm text-brand-emerald uppercase tracking-[0.3em] font-black flex items-center gap-4">
@@ -95,7 +96,7 @@ const Experience = () => {
               <span className="p-2 bg-brand-emerald/10 rounded-lg text-brand-emerald">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 005.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
               </span>
-              Community & Leadership
+              Volunteer Experience
             </h3>
             
             <div className="relative pl-10 space-y-16">
@@ -115,39 +116,9 @@ const Experience = () => {
                   <p className="text-brand-emerald text-[10px] font-black uppercase tracking-widest mb-2">{item.date}</p>
                   <h4 className="text-xl font-bold text-white mb-1">{item.title}</h4>
                   <p className="text-gray-500 text-sm">{item.org}</p>
+                  {item.desc && <p className="text-gray-400 text-sm leading-relaxed mt-2 max-w-md">{item.desc}</p>}
                 </motion.div>
               ))}
-            </div>
-          </div>
-          {/* JOB experience */}
-            <div className="space-y-16">
-            <h3 className="text-sm text-brand-emerald uppercase tracking-[0.3em] font-black flex items-center gap-4">
-              <span className="p-2 bg-brand-emerald/10 rounded-lg text-brand-emerald">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
-              </span>
-              Work Experience
-            </h3>
-            
-            <div className="relative pl-10 space-y-16">
-              <div className="absolute left-[15px] top-2 bottom-0 w-[1px] bg-white/5"></div>
-              <div className="timeline-line-animated absolute left-[15px] top-2 w-[1px] bg-gradient-to-b from-brand-emerald to-transparent shadow-[0_0_15px_rgba(16,185,129,0.5)] z-10"></div>
-              
-              {/* {experiences.education.map((item, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.2 }}
-                  className="relative"
-                >
-                  <div className="absolute -left-[32px] top-[6px] w-[15px] h-[15px] bg-brand-dark border-2 border-brand-emerald rounded-full z-20"></div>
-                  <p className="text-brand-emerald text-[10px] font-black uppercase tracking-widest mb-2">{item.date}</p>
-                  <h4 className="text-xl font-bold text-white mb-1">{item.title}</h4>
-                  <p className="text-gray-500 text-sm">{item.org}</p>
-                </motion.div>
-              ))} */}
-              <p>No entites yet</p>
             </div>
           </div>
         </div>

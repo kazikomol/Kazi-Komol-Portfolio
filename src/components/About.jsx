@@ -49,23 +49,23 @@ const About = () => {
 
   const infoBoxes = [
     {
-      title: "Modern Frameworks",
-      desc: "React, Next.js, and Node architecture built for scale.",
+      title: "Full-Stack Development",
+      desc: "JavaScript, React, Next.js, Node.js, Express, and MongoDB — from interface to database, deployed live.",
       icon: "M9.75 17L9 21h6l-.75-4M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
     },
     {
-      title: "User-Centric Design",
-      desc: "Creating interfaces that users love to use and interact with.",
+      title: "UI/UX Design",
+      desc: "Figma design with user flows, wireframes, and interactive prototypes — including a government website redesign.",
       icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
     },
     {
-      title: "High Performance",
-      desc: "Optimized for lightning-fast load times and perfect SEO scores.",
+      title: "Event & Operations Leadership",
+      desc: "Co-Head of Event & Operations at UIU APP Forum — leading teams and coordinating partners like Robi/bdapps and Banglalink.",
       icon: "M13 10V3L4 14h7v7l9-11h-7z"
     },
     {
-      title: "Motion Design",
-      desc: "Fluid animations that bring digital products to life.",
+      title: "Product Thinking",
+      desc: "Requirement analysis, SRS, SDLC, and Jira — understanding the problem before building the solution.",
       icon: "M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"
     }
   ];
@@ -90,7 +90,7 @@ const About = () => {
               </h2>
 
               <p className="text-gray-400 text-base md:text-lg leading-relaxed">
-                Hello! I am Kazi Zahir Ahamed Komol, a tech enthusiast and an ambitious Web Developer from Bangladesh. Currently, I am pursuing my Bachelor's degree in Computer Science & Engineering (CSE) at a leading university in Bangladesh. I am actively developing my skills in programming, web development, and emerging technologies like Artificial Intelligence (AI).
+                Hello! I am Kazi Zahir Ahamed Komol, a 4th-year Computer Science & Engineering student at United International University (UIU) in Dhaka, Bangladesh. I build full-stack web applications with JavaScript, React, Next.js, Node.js, and MongoDB, and I design interfaces in Figma — from user flows and wireframes to interactive prototypes. Outside the classroom, I serve as Co-Head of Event & Operations at the UIU APP Forum, leading volunteer teams and coordinating external partners for large university events. I am a fresher seeking my first internship where I can contribute real development, design, and operations skills and grow with a team.
               </p>
             </div>
 
@@ -146,7 +146,7 @@ const About = () => {
                   {/* Subtle Bottom Accent Tag */}
                   <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-brand-dark/60 backdrop-blur-md border border-white/15 pointer-events-none">
                     <p className="text-sm text-brand-emerald font-semibold uppercase tracking-wider">Kazi Komol</p>
-                    <p className="text-xs text-gray-300 mt-1">Full Stack Developer & CSE Student</p>
+                    <p className="text-xs text-gray-300 mt-1">Full Stack Developer, UI/UX Designer & CSE Student</p>
                   </div>
                 </div>
               </div>

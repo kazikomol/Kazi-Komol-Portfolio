@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Magnetic from './Magnetic';
 
 const Resume = () => {
-  const downloadUrl = "https://docs.google.com/document/d/1PtCTAAwA2KntxrKckXYHqmuxDzRJ-X3RmyueCPc-nrM/export?format=pdf";
+  const handlePrint = () => window.print();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -33,13 +33,13 @@ const Resume = () => {
           My <span className="text-brand-emerald">Resume</span>
         </h1>
         <Magnetic>
-          <a 
-            href={downloadUrl}
+          <button
+            onClick={handlePrint}
             className="px-6 py-3 bg-brand-emerald text-black font-semibold rounded-full hover:bg-white transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] interactive group"
           >
             <svg className="w-5 h-5 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-            Download PDF
-          </a>
+            Print / Save PDF
+          </button>
         </Magnetic>
       </motion.div>
 
@@ -56,13 +56,17 @@ const Resume = () => {
         <motion.div variants={itemVariants} className="text-center border-b border-white/8 pb-8 relative z-10">
           <h2 className="text-3xl font-bold text-white mb-5">KAZI ZAHIR AHAMED KOMOL</h2>
           <p className="text-gray-400 text-sm md:text-base space-y-1 md:space-y-0 md:space-x-4 flex flex-col md:flex-row justify-center items-center">
-            <span>Near Evercare Hospital, Bashundhara, Dhaka</span>
+            <span>Dhaka, Bangladesh</span>
             <span className="hidden md:inline text-brand-emerald">•</span>
-            <span>01620014343</span>
+            <span>+880 1952-299873</span>
             <span className="hidden md:inline text-brand-emerald">•</span>
             <span>kazikomol2@gmail.com</span>
-            {/* <span className="hidden md:inline text-brand-emerald">•</span>
-            <span>/Kazi Komol</span> */}
+            <span className="hidden md:inline text-brand-emerald">•</span>
+            <a href="https://www.linkedin.com/in/kazi-komol/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-emerald transition-colors">LinkedIn</a>
+            <span className="hidden md:inline text-brand-emerald">•</span>
+            <a href="https://github.com/kazikomol" target="_blank" rel="noopener noreferrer" className="hover:text-brand-emerald transition-colors">GitHub</a>
+            <span className="hidden md:inline text-brand-emerald">•</span>
+            <a href="https://kazi-komol-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-emerald transition-colors">Portfolio</a>
           </p>
         </motion.div>
 
@@ -73,7 +77,7 @@ const Resume = () => {
             Objective
           </h3>
           <p className="text-gray-300 leading-relaxed pl-4 border-l border-white/10">
-            Currently a 3rd-year CSE student with hands-on experience in programming. Passionate about learning new technologies and developing practical solutions. I want to get practical experience and work on useful projects. Eager to contribute to real-world projects while improving problem-solving and teamwork skills.
+            4th-year Computer Science & Engineering undergraduate at United International University (UIU) and a fresher seeking my first internship. I build full-stack web applications with JavaScript, React, Next.js, Node.js, and MongoDB, design interfaces in Figma, and lead event operations as Co-Head of Event & Operations at the UIU APP Forum (volunteer role). Eager to contribute to real product work and grow with a team.
           </p>
         </motion.section>
 
@@ -84,10 +88,10 @@ const Resume = () => {
             Core Competencies
           </h3>
           <ul className="space-y-3 text-gray-300 list-disc list-inside marker:text-brand-emerald pl-4">
-            <li><strong className="text-white">Teamwork & Collaboration:</strong> Worked effectively with diverse teams, contributing to shared goals and fostering a cooperative environment.</li>
-            <li><strong className="text-white">Data Analysis & Visualization:</strong> Proficient in data mining and visualization techniques to extract insights from complex datasets.</li>
-            <li><strong className="text-white">Technical Documentation & Communication:</strong> Skilled at preparing technical documents, reports, and data queries for clear communication of findings.</li>
-            <li><strong className="text-white">Problem-Solving & Adaptability:</strong> Strong analytical skills to tackle complex challenges under pressure, delivering innovative and practical solutions.</li>
+            <li><strong className="text-white">Full-Stack Development:</strong> Built and deployed complete web applications with authentication, REST APIs, and databases.</li>
+            <li><strong className="text-white">UI/UX & Product Thinking:</strong> Figma design, user flows, wireframing, prototyping, requirement analysis, SRS, and SDLC.</li>
+            <li><strong className="text-white">Event & Operations Leadership:</strong> Leading volunteer teams and coordinating external partners for large university events.</li>
+            <li><strong className="text-white">Communication & Teamwork:</strong> Stakeholder communication with guests, partners, and cross-functional student teams.</li>
           </ul>
         </motion.section>
 
@@ -100,48 +104,93 @@ const Resume = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-300 pl-4">
             <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:border-brand-emerald/30 transition-colors">
               <strong className="block text-white mb-2">Programming Languages</strong>
-              C, C++, Java, JavaScript, SQL
+              JavaScript (ES6+), C, C++, Java, SQL
             </div>
             <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:border-brand-emerald/30 transition-colors">
-              <strong className="block text-white mb-2">Web Technologies</strong>
-              HTML5, CSS3, React, Tailwind
+              <strong className="block text-white mb-2">Frontend Development</strong>
+              React, Next.js, React Router, Tailwind CSS, DaisyUI, HeroUI, HTML5, CSS3
             </div>
             <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:border-brand-emerald/30 transition-colors">
-              <strong className="block text-white mb-2">Office Tools</strong>
-              Microsoft Office, Google Workspace
+              <strong className="block text-white mb-2">Backend, Database & Tools</strong>
+              Node.js, Express, REST APIs, MongoDB, MySQL, JWT, Better Auth, Git, GitHub, VS Code, Vercel
             </div>
             <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:border-brand-emerald/30 transition-colors">
-              <strong className="block text-white mb-2">Design Tools</strong>
-              Canva, Figma
+              <strong className="block text-white mb-2">UI/UX & Product Tools</strong>
+              Figma, Google Stitch, Canva, Jira, Meta Business Suite
             </div>
           </div>
         </motion.section>
 
-        {/* Experience */}
+
+        {/* Projects */}
         <motion.section variants={itemVariants} className="relative z-10">
           <h3 className="text-xl font-semibold text-brand-emerald mb-6 uppercase tracking-wider flex items-center gap-2">
             <div className="w-2 h-2 bg-brand-emerald rounded-full"></div>
-            Leadership & Experience
+            Projects
+          </h3>
+          <div className="space-y-6 pl-4">
+            <div>
+              <h4 className="text-lg font-bold text-white">StudyNook — Full-Stack Study Room Booking System</h4>
+              <p className="text-gray-300 leading-relaxed">Next.js, Node.js, Express, MongoDB, Better Auth, JWT. Room listings with search/filters, booking with server-side conflict checks, My Bookings/Listings, deployed live. <a href="https://studynook-a9.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-brand-emerald hover:underline">Live</a> · <a href="https://github.com/kazikomol/studynook-a9" target="_blank" rel="noopener noreferrer" className="text-brand-emerald hover:underline">GitHub</a></p>
+            </div>
+            <div>
+              <h4 className="text-lg font-bold text-white">Tiles Gallery — Interactive Tile Collection Gallery</h4>
+              <p className="text-gray-300 leading-relaxed">Next.js, Tailwind CSS, DaisyUI, HeroUI, Better Auth, Framer Motion. Search/filter by material, finish, and price, with specifications and favorites. <a href="https://tiles-gallery-a8-three.vercel.app" target="_blank" rel="noopener noreferrer" className="text-brand-emerald hover:underline">Live</a> · <a href="https://github.com/kazikomol/Tiles-Gallery-A8" target="_blank" rel="noopener noreferrer" className="text-brand-emerald hover:underline">GitHub</a></p>
+            </div>
+            <div>
+              <h4 className="text-lg font-bold text-white">SPARRSO Redesign — Figma UI/UX (a2i UI Design Challenge)</h4>
+              <p className="text-gray-300 leading-relaxed">Solo Bangla-first redesign of the SPARRSO government website: 4 screens (homepage and flood-map inner page, desktop and mobile), based on a real content audit. <a href="https://www.figma.com/design/84G5YSyMgF3pK0V68EjAlW/" target="_blank" rel="noopener noreferrer" className="text-brand-emerald hover:underline">Figma</a></p>
+            </div>
+            <div>
+              <h4 className="text-lg font-bold text-white">TurfHub — Figma UI/UX & Product Analysis (Team Project)</h4>
+              <p className="text-gray-300 leading-relaxed">Sports turf booking platform: requirement analysis, user flows, wireframes, and interactive prototype. <a href="https://www.figma.com/proto/qagbpSZd0AmyHqNR0LgWJ5/TurfHub?node-id=328-3861&t=N1a6fhPfnBiTuhNe-1&starting-point-node-id=328%3A3861" target="_blank" rel="noopener noreferrer" className="text-brand-emerald hover:underline">Prototype</a></p>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Volunteer Experience */}
+        <motion.section variants={itemVariants} className="relative z-10">
+          <h3 className="text-xl font-semibold text-brand-emerald mb-6 uppercase tracking-wider flex items-center gap-2">
+            <div className="w-2 h-2 bg-brand-emerald rounded-full"></div>
+            Volunteer Experience
           </h3>
           
           <div className="space-y-8 pl-4">
             <div className="relative pl-6 border-l border-brand-emerald/30">
               <div className="absolute w-3 h-3 bg-brand-emerald rounded-full -left-[6.5px] top-1.5 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
-              <h4 className="text-lg font-bold text-white">Campus Ambassador</h4>
-              <div className="text-brand-emerald text-sm mb-2">UIU CSE FEST 2025</div>
+              <h4 className="text-lg font-bold text-white">Co-Head of Event & Operations</h4>
+              <div className="text-brand-emerald text-sm mb-2">UIU APP Forum | Oct 2025 - Present (Volunteer)</div>
               <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-brand-emerald/50">
-                <li>Spearheaded campus promotions through events and driving brand visibility & student engagement.</li>
-                <li>Leveraged social media marketing to boost FEST brand awareness.</li>
+                <li>Lead event planning and delivery: forming teams, assigning responsibilities, coordinating operations, and overseeing execution.</li>
+                <li>Coordinated external partners including Robi Axiata PLC/bdapps and Banglalink/hSenid Mobile for large university events.</li>
+                <li>Planned and led a campus-wide Treasure Hunt competition involving 36 teams.</li>
               </ul>
             </div>
 
             <div className="relative pl-6 border-l border-white/10">
               <div className="absolute w-3 h-3 bg-white/20 rounded-full -left-[6.5px] top-1.5"></div>
-              <h4 className="text-lg font-bold text-white">Co-head of the Event Management</h4>
-              <div className="text-gray-400 text-sm mb-2">UIU APP FORUM | Oct 2024 - present</div>
+              <h4 className="text-lg font-bold text-white">Junior Executive</h4>
+              <div className="text-gray-400 text-sm mb-2">UIU APP Forum | Jul 2024 - Sep 2025 (Volunteer)</div>
               <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-600">
-                <li>Planned and coordinated technical events and workshops. Managed event registrations and logistics.</li>
-                <li>Build connections with companies and institutions to foster partnerships.</li>
+                <li>Coordinated communications with guests, partners, and external stakeholders while supporting event operations.</li>
+              </ul>
+            </div>
+
+            <div className="relative pl-6 border-l border-white/10">
+              <div className="absolute w-3 h-3 bg-white/20 rounded-full -left-[6.5px] top-1.5"></div>
+              <h4 className="text-lg font-bold text-white">Campus Ambassador</h4>
+              <div className="text-gray-400 text-sm mb-2">UIU CSE FEST 2025 (Volunteer)</div>
+              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-600">
+                <li>Promoted the fest on campus and through social media to drive student engagement and brand visibility.</li>
+              </ul>
+            </div>
+
+            <div className="relative pl-6 border-l border-white/10">
+              <div className="absolute w-3 h-3 bg-white/20 rounded-full -left-[6.5px] top-1.5"></div>
+              <h4 className="text-lg font-bold text-white">Event Volunteer</h4>
+              <div className="text-gray-400 text-sm mb-2">UIU CSE Project Show (Volunteer)</div>
+              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-600">
+                <li>Helped run project show events and supported participating student teams.</li>
               </ul>
             </div>
           </div>
@@ -157,7 +206,7 @@ const Resume = () => {
             <div className="bg-white/5 p-6 rounded-xl border border-white/10 h-full hover:bg-white/10 transition-colors">
               <div className="text-brand-emerald text-sm mb-1">2023 - present</div>
               <h4 className="text-lg font-bold text-white mb-2">United International University</h4>
-              <p className="text-gray-300">Bachelor of Science in Computer Science & Engineering (CSE)</p>
+              <p className="text-gray-300">Bachelor of Science in Computer Science & Engineering (CSE) — 4th-year undergraduate</p>
             </div>
           </motion.section>
 
@@ -187,7 +236,7 @@ const Resume = () => {
               Interests
             </h3>
             <div className="flex flex-wrap gap-3">
-              {["AI", "Machine Learning", "Mobile Dev", "Web Dev", "Data Science", "Cloud"].map((interest, index) => (
+              {["Web Development", "UI/UX Design", "Product Management", "Event Operations", "Technology Events"].map((interest, index) => (
                 <span key={index} className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 hover:border-brand-emerald hover:text-brand-emerald transition-colors cursor-default">
                   {interest}
                 </span>
