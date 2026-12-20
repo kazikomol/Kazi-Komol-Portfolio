@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import robiRoadshowImg from '../assets/blog/robi-roadshow.jpg';
+import coHeadBadgeImg from '../assets/blog/co-head-badge.jpg';
 
 const posts = [
   {
@@ -17,6 +19,9 @@ const posts = [
   },
   {
     slug: 'robi-bdapps-roadshow',
+    image: robiRoadshowImg,
+    imageAlt: 'UIU APP Forum team with Robi and bdapps guests at the National Android Development Bootcamp roadshow, Dhaka region',
+    imageCaption: 'Our team with Robi and bdapps guests at the National Android Development Bootcamp roadshow, Dhaka region, at UIU.',
     category: 'Partner Event',
     role: 'Co-Head of Event & Operations, UIU APP Forum',
     title: 'Hosting the Robi & bdapps Roadshow at UIU',
@@ -43,6 +48,9 @@ const posts = [
   },
   {
     slug: 'junior-executive-to-co-head',
+    image: coHeadBadgeImg,
+    imageAlt: 'Kazi Komol Co-Head of Event and Operations badge and nameplate, UIU APP Forum executive committee',
+    imageCaption: 'My Co-Head of Event & Operations badge and nameplate, UIU APP Forum executive committee.',
     category: 'My Journey',
     role: 'UIU APP Forum Volunteer',
     title: 'From Junior Executive to Co-Head: My APP Forum Journey',
