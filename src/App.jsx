@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
+import Blog from './components/Blog';
 import Resume from './components/Resume';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
@@ -44,6 +45,7 @@ const AnimatedRoutes = () => {
 
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
+        <Route path="/blog" element={<Blog />} />
         <Route path="/resume" element={<Resume />} />
       </Routes>
     </AnimatePresence>

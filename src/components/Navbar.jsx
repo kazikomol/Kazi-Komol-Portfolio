@@ -67,6 +67,7 @@ const Navbar = () => {
     { name: 'Skills', path: '/', hash: '#skills' },
     { name: 'Experience', path: '/', hash: '#experience' },
     { name: 'Projects', path: '/', hash: '#projects' },
+    { name: 'Blog', path: '/blog', hash: '' },
     { name: 'Resume', path: '/resume', hash: '' },
   ];
 
