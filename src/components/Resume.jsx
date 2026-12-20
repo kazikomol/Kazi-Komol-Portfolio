@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Magnetic from './Magnetic';
 
 const Resume = () => {
-  const handlePrint = () => window.print();
+  const cvDownloadUrl = '/Kazi-Komol-CV.pdf';
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -33,13 +33,14 @@ const Resume = () => {
           My <span className="text-brand-emerald">Resume</span>
         </h1>
         <Magnetic>
-          <button
-            onClick={handlePrint}
+          <a
+            href={cvDownloadUrl}
+            download="Kazi-Komol-CV.pdf"
             className="px-6 py-3 bg-brand-emerald text-black font-semibold rounded-full hover:bg-white transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] interactive group"
           >
             <svg className="w-5 h-5 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-            Print / Save PDF
-          </button>
+            Download CV (PDF)
+          </a>
         </Magnetic>
       </motion.div>
 
