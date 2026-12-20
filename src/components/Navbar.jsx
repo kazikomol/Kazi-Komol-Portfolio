@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
-import logo1 from '../assets/k-logo-1.png';
+import signatureLogo from '../assets/signature-logo.png';
 import Magnetic from './Magnetic';
 
 const Navbar = () => {
@@ -10,6 +10,7 @@ const Navbar = () => {
   const { scrollY } = useScroll();
   const location = useLocation();
   const [activeHash, setActiveHash] = useState('');
+  const [sigKey, setSigKey] = useState(0);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 50);
@@ -82,13 +83,23 @@ const Navbar = () => {
         }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link to="/" onClick={closeMenu} className="flex gap-2 text-center items-center text-xl font-bold tracking-tighter hover:text-brand-emerald transition-colors interactive">
-          <img
-            alt="Kazi Komol logo"
-            className="h-10 w-10 "
-            src={logo1}
+        <Link
+          to="/"
+          onClick={closeMenu}
+          onMouseEnter={() => setSigKey((k) => k + 1)}
+          aria-label="Kazi Komol — home"
+          className="flex items-center interactive"
+        >
+          <motion.img
+            key={sigKey}
+            alt="Kazi Komol signature logo"
+            className="h-11 w-auto select-none"
+            src={signatureLogo}
+            draggable={false}
+            initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }}
+            animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
+            transition={{ duration: 2.2, ease: [0.65, 0, 0.35, 1], delay: sigKey === 0 ? 0.9 : 0 }}
           />
-          KAZI<span className="text-brand-emerald">.</span>
         </Link>
 
         {/* Desktop Menu */}
