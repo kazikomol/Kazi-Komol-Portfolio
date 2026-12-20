@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import studynookImg from '../assets/studynook-cover.svg';
+import turfhubImg from '../assets/turfhub-cover.svg';
 import project1Img from '../assets/Project-1.png';
 import project2Img from '../assets/Project-2.png';
 import project3Img from '../assets/Project-3.png';
@@ -82,7 +84,7 @@ const ProjectCard = ({ project, onOpenModal }) => {
 
             <a target='_blank' rel="noopener noreferrer" className="inline-flex items-center gap-4 text-white font-black text-xs tracking-[0.3em] uppercase group/link interactive" href={link}>
               <span className="relative">
-                LAUNCH DEMO
+                {project.linkLabel || 'Launch Demo'}
                 <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-brand-emerald group-hover/link:w-full transition-all duration-500"></span>
               </span>
               <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover/link:border-brand-emerald group-hover/link:bg-brand-emerald group-hover/link:text-white transition-all duration-500">
@@ -111,56 +113,94 @@ const Projects = () => {
 
   const projects = [
     {
+      title: "StudyNook",
+      tagline: "A full-stack study room booking system — browse rooms, book a time slot, and manage your bookings and listings.",
+      description: "StudyNook is a complete booking application built with Next.js, Node.js, Express.js, and MongoDB, deployed live on Vercel. It includes REST API endpoints for room listings and bookings, authentication with Better Auth, Google OAuth, and JWT-based HTTP-only cookies, and a responsive interface with search and filters.",
+      features: [
+        "Room Listings: Browse study rooms with search and filter functionality.",
+        "Booking with Conflict Checks: Time-conflict detection prevents double-booking the same room.",
+        "My Bookings & My Listings: Signed-in users manage their own bookings and room listings.",
+        "Authentication: Better Auth with Google OAuth and JWT-based HTTP-only cookies, including auth validation.",
+        "Full-Stack Architecture: Separate Next.js client and Node.js/Express server, both on GitHub."
+      ],
+      challenges: "The core challenge was preventing double-bookings: booking requests are checked against existing reservations for the same room and time slot on the server before they are confirmed, so two users cannot reserve the same slot.",
+      link: "https://studynook-a9.vercel.app/",
+      github: "https://github.com/kazikomol/studynook-a9",
+      githubLabel: "GitHub — Client",
+      githubServer: "https://github.com/kazikomol/studynook-server",
+      stack: "Next.js, Node.js, Express.js, MongoDB, Better Auth, JWT, Tailwind CSS, HeroUI",
+      year: "2026",
+      imageSrc: studynookImg
+    },
+    {
       title: "Tiles Gallery",
       tagline: "An interactive web application to explore, filter, and manage modern tile and surface collections.",
-      description: "Tiles Gallery provides a digital showcase for interior designers, homeowners, and contractors to browse tile categories, view material specifications, manage custom listings, and save favorites in a responsive, modern web platform..",
+      description: "Tiles Gallery provides a digital showcase for interior designers, homeowners, and contractors to browse tile categories, view material specifications, and save favorites in a responsive, modern web platform.",
       features: [
         "Search & Filter: Search tiles by name, material, category, finish, and price range.",
-        "User Authentication: Secure email/password and Google login powered by BetterAuth",
+        "User Authentication: Secure email/password and Google login powered by Better Auth.",
         "Responsive & Interactive UI: Modern layout built with smooth animations and responsive components.",
-        "Material Specifications: View detailed specifications and finishes for each tile product"
+        "Material Specifications: View detailed specifications and finishes for each tile product."
       ],
-      challenges: "Engineered state management with memoized search selectors to prevent DOM rerender bottlenecks when filtering of digital collectibles concurrently.",
+      challenges: "Combining rich tile imagery with fast browsing meant keeping search and filtering responsive while the gallery stays visual — solved with a clean category/filter structure and animated, lightweight cards.",
       link: "https://tiles-gallery-a8-three.vercel.app",
       github: "https://github.com/kazikomol/Tiles-Gallery-A8",
-      stack: "Next, Tailwindcss, DaisyUI, Heroui,betterauth",
+      stack: "Next.js, JavaScript, Tailwind CSS, DaisyUI, HeroUI, Better Auth, Framer Motion",
       year: "2026",
       imageSrc: project1Img
     },
     {
-      title: "JDragon News Next",
-      tagline: "An interactive, responsive, and modern news platform designed to deliver up-to-date daily news, categorized articles, breaking headlines, and localized updates",
-      description: "Dragon News provides an intuitive digital reading experience for staying informed with real-time news, categorized coverage (Sports, Politics, Tech, Entertainment, and more), and custom user highlights. Built with modern performance and scalability in mind.",
+      title: "TurfHub",
+      tagline: "UI/UX design and product analysis for a sports turf booking platform (team project).",
+      description: "TurfHub is a team UI/UX project for booking sports turfs. We analyzed requirements, defined the core features and user flows, and designed wireframes and an interactive prototype in Figma.",
       features: [
-        "Categorized News Feed: Seamlessly explore news by categories such as International, National, Sports, Business, and Tech.",
-        "Real-time Breaking Headlines: Top ticker/banner highlighting critical breaking news and updates",
-        " Fully Responsive UI: Optimized viewing experience across mobile, tablet, and desktop screens.",
-        "Detailed News View: Dedicated individual pages for in-depth article reading with high-quality media integration.",
-        "Dynamic Date & Weather Displays: Integrated date/time tracker and localized context updates."
+        "Requirement Analysis: Defined core features for turf discovery and booking as a team.",
+        "User Flows: Mapped the booking journey from finding a turf to confirming a slot.",
+        "Wireframing: Low-fidelity layouts to validate structure before visual design.",
+        "Interactive Prototype: Clickable Figma prototype of the main screens and flows."
       ],
-      challenges: "Engineered state management with memoized search selectors to prevent DOM rerender bottlenecks when filtering of digital collectibles concurrently.",
+      challenges: "The challenge was turning a booking idea into a flow a first-time user can finish without help — keeping turf selection, time-slot choice, and confirmation to a small number of clear steps.",
+      link: "https://www.figma.com/proto/qagbpSZd0AmyHqNR0LgWJ5/TurfHub?node-id=328-3861&t=N1a6fhPfnBiTuhNe-1&starting-point-node-id=328%3A3861",
+      linkLabel: "View Prototype",
+      github: "https://docs.google.com/document/d/1WZwDjxyr6pc1jpmqzCHID60ZX2pEywaHrrm_yr3RPy8/edit?usp=sharing",
+      githubLabel: "Project Document",
+      stack: "Figma, Google Stitch, UI/UX Design, User Flows, Wireframing, Prototyping",
+      year: "2026",
+      imageSrc: turfhubImg
+    },
+    {
+      title: "Dragon News Next",
+      tagline: "A responsive, modern news platform with categorized articles, breaking headlines, and localized updates.",
+      description: "Dragon News provides an intuitive digital reading experience for staying informed with categorized coverage — International, National, Sports, Business, Tech, and more — built with modern performance and scalability in mind.",
+      features: [
+        "Categorized News Feed: Explore news by categories such as International, National, Sports, Business, and Tech.",
+        "Breaking Headlines: Top ticker/banner highlighting critical breaking news and updates.",
+        "Fully Responsive UI: Optimized viewing experience across mobile, tablet, and desktop screens.",
+        "Detailed News View: Dedicated pages for in-depth article reading with media integration.",
+        "Dynamic Date Display: Integrated date/time tracker and localized context updates."
+      ],
+      challenges: "Keeping a content-heavy news layout readable on every screen size — category navigation, headline ticker, and article pages all had to stay clear from mobile to desktop.",
       link: "https://dragon-news-next-phi.vercel.app/",
       github: "https://github.com/kazikomol/Dragon-news-next",
-      stack: "Next, Tailwindcss, DaisyUI, Heroui",
+      stack: "Next.js, Tailwind CSS, DaisyUI, HeroUI",
       year: "2026",
       imageSrc: project2Img
     },
     {
-      title: "KenKeepers",
-      tagline: "KenKeeper is a personal relationship management project that helps you stay meaningfully connected with your friends — tracking interactions, milestones, and the health of your friendships over time.",
-      description: "KenKeepers provides a modern solution for contact organization, offering a range of intelligent features to streamline contact management. With a focus on user experience and efficient data handling, KenKeepers serves as a reliable platform for users to store, retrieve, and manage their contacts effortlessly.",
+      title: "KenKeeper",
+      tagline: "A personal relationship manager that helps you stay meaningfully connected with your friends.",
+      description: "KenKeeper helps you track interactions, milestones, and the health of your friendships over time, so important connections do not quietly fade. It focuses on a clean user experience and efficient data handling for storing and retrieving contact information.",
       features: [
+        "Friend & Contact Management: Store and organize the people you want to stay connected with.",
+        "Interaction Tracking: Record interactions so you can see who you have not reached out to in a while.",
+        "Milestones: Keep track of important dates and moments for each friend.",
         "Fully Responsive Design: Optimized for mobile, tablet, and desktop devices.",
-        " Category Filtering: Easily browse and filter animals by categories and species.",
-        "SAdoption & Care Requests: Seamless system for submitting adoption inquiries and care requests.",
-        "User Authentication: Secure authentication for user registration and login.",
         "Dynamic UX & Fast Performance: Smooth navigation and lightweight rendering for fast load times."
-
       ],
-      challenges: "Engineered GitHub REST API interaction with request debouncing to maximize API efficiency and provide real-time status updates without hitting rate limits.",
+      challenges: "Turning 'stay in touch' into something measurable — the interface surfaces interaction recency and milestones at a glance instead of burying them in plain contact lists.",
       link: "https://kenkeeper-plum.vercel.app",
       github: "https://github.com/kazikomol/b-13-assignment-7",
-      stack: "React, React router dom , Tailwindcss, DaisyUI, JavaScript,Reaxt icons",
+      stack: "React, React Router, Tailwind CSS, DaisyUI, JavaScript, React Icons",
       year: "2026",
       imageSrc: project3Img
     }

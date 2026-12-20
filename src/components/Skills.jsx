@@ -5,19 +5,23 @@ const Skills = () => {
   const skillCategories = [
     {
       title: 'Frontend & Frameworks',
-      skills: ['React.js', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS']
-    },
-    {
-      title: 'Languages',
-      skills: ['C', 'C++', 'JavaScript', 'Java',]
+      skills: ['JavaScript (ES6+)', 'React.js', 'Next.js', 'React Router', 'Tailwind CSS', 'DaisyUI', 'HeroUI', 'HTML5', 'CSS3', 'Responsive Design', 'Framer Motion']
     },
     {
       title: 'Backend & Database',
-      skills: ['Node.js', 'SQL', "Mongodb"]
+      skills: ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'MySQL', 'JWT', 'Better Auth', 'Google OAuth']
     },
     {
-      title: 'Design',
-      skills: ['Figma', 'UI/UX', 'CANVA', "vs code"]
+      title: 'Languages',
+      skills: ['JavaScript', 'C', 'C++', 'Java']
+    },
+    {
+      title: 'UI/UX & Product',
+      skills: ['Figma', 'UI/UX Design', 'User Flows', 'Wireframing', 'Prototyping', 'Requirement Analysis', 'SRS', 'SDLC', 'Jira']
+    },
+    {
+      title: 'Tools & Platforms',
+      skills: ['Git', 'GitHub', 'VS Code', 'Vercel', 'Canva', 'Meta Business Suite']
     }
   ];
 
@@ -51,7 +55,7 @@ const Skills = () => {
           <h2 className="text-5xl md:text-6xl font-black tracking-tighter">TECHNICAL <span className="text-brand-emerald">ARSENAL</span></h2>
         </div>
 
-        <div className="grid md:grid-rows-2 lg:grid-rows-4 gap-12">
+        <div className="grid gap-12">
           {skillCategories.map((category, idx) => (
             <motion.div
               key={idx}
