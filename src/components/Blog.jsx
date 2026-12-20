@@ -117,8 +117,14 @@ const Blog = () => {
                     viewport={{ once: true, margin: '-50px' }}
                     transition={{ delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => setSelected(post)}
-                    className="group glass-dark rounded-[2rem] p-8 sm:p-10 border border-white/5 cursor-pointer transition-all duration-500 hover:border-brand-emerald/40 hover:shadow-[0_0_60px_rgba(16,185,129,0.1)] interactive"
+                    className="group glass-dark rounded-[2rem] overflow-hidden border border-white/5 cursor-pointer transition-all duration-500 hover:border-brand-emerald/40 hover:shadow-[0_0_60px_rgba(16,185,129,0.1)] interactive"
                   >
+                    {post.image && (
+                      <div className="aspect-[16/9] overflow-hidden">
+                        <img src={post.image} alt={post.imageAlt || post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                      </div>
+                    )}
+                    <div className="p-8 sm:p-10">
                     <div className="flex flex-wrap items-center gap-3 mb-6">
                       <span className="text-[10px] font-black text-brand-emerald tracking-[0.3em] uppercase px-3 py-1 bg-brand-emerald/10 rounded-full">{post.category}</span>
                       <span className="text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase">{post.role}</span>
@@ -133,6 +139,7 @@ const Blog = () => {
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
                       </span>
                     </span>
+                    </div>
                   </motion.article>
                 ))}
               </div>
@@ -162,6 +169,17 @@ const Blog = () => {
               <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-none mb-10">
                 {selected.title}
               </h1>
+
+              {selected.image && (
+                <figure className="mb-10">
+                  <div className="rounded-3xl overflow-hidden border border-white/10">
+                    <img src={selected.image} alt={selected.imageAlt || selected.title} className="w-full max-h-[520px] object-cover" />
+                  </div>
+                  {selected.imageCaption && (
+                    <figcaption className="text-gray-500 text-sm mt-3 text-center">{selected.imageCaption}</figcaption>
+                  )}
+                </figure>
+              )}
 
               <div className="space-y-6">
                 {selected.body.map((paragraph, i) => (
