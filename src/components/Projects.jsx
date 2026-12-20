@@ -4,7 +4,6 @@ import studynookImg from '../assets/studynook-cover.svg';
 import turfhubImg from '../assets/turfhub-cover.svg';
 import sparrsoImg from '../assets/sparrso-cover.svg';
 import project1Img from '../assets/Project-1.png';
-import project2Img from '../assets/Project-2.png';
 import ProjectModal from './ProjectModal';
 
 
@@ -195,25 +194,6 @@ const Projects = () => {
       stack: "Figma, Google Stitch, UI/UX Design, User Flows, Wireframing, Prototyping, Requirement Analysis",
       year: "2026",
       imageSrc: turfhubImg
-    },
-    {
-      title: "Dragon News Next",
-      type: "Frontend Web App",
-      tagline: "A responsive news platform with categorized articles, breaking headlines, and localized updates.",
-      description: "A Next.js news-reading experience: categorized coverage (International, National, Sports, Business, Tech), a breaking-headline ticker, and dedicated article pages that stay readable on every screen.",
-      about: "Dragon News Next is a modern news platform built with Next.js. Readers browse categorized coverage — International, National, Sports, Business, Tech, and more — follow breaking headlines in a top ticker, and open dedicated article pages for in-depth reading with media. A dynamic date display keeps the front page feeling current, and the whole layout is responsive, so category navigation, headlines, and articles stay clear from mobile to desktop. It is styled with Tailwind CSS, DaisyUI, and HeroUI.",
-      features: [
-        "Categorized News Feed: Explore news by categories such as International, National, Sports, Business, and Tech.",
-        "Breaking Headlines: Top ticker/banner highlighting critical breaking news and updates.",
-        "Detailed News View: Dedicated pages for in-depth article reading with media integration.",
-        "Fully Responsive UI: Optimized viewing experience across mobile, tablet, and desktop screens."
-      ],
-      challenges: "Keeping a content-heavy news layout readable on every screen size — category navigation, headline ticker, and article pages all had to stay clear from mobile to desktop.",
-      link: "https://dragon-news-next-phi.vercel.app/",
-      github: "https://github.com/kazikomol/Dragon-news-next",
-      stack: "Next.js, Tailwind CSS, DaisyUI, HeroUI",
-      year: "2026",
-      imageSrc: project2Img
     }
   ];
 
@@ -250,4 +230,3 @@ const Projects = () => {
 };
 
 export default Projects;
-
