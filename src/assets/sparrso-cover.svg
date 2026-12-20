@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="SPARRSO redesign — Bangladesh from space, a2i UI Design Challenge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050B16"/>
+      <stop offset="1" stop-color="#0A2438"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <!-- stars -->
+  <g fill="#FFFFFF">
+    <circle cx="180" cy="140" r="3" opacity="0.8"/><circle cx="420" cy="90" r="2" opacity="0.6"/>
+    <circle cx="700" cy="160" r="3" opacity="0.7"/><circle cx="980" cy="80" r="2" opacity="0.6"/>
+    <circle cx="1240" cy="150" r="3" opacity="0.8"/><circle cx="1460" cy="90" r="2" opacity="0.6"/>
+    <circle cx="560" cy="820" r="2" opacity="0.5"/><circle cx="1330" cy="860" r="3" opacity="0.6"/>
+    <circle cx="90" cy="560" r="2" opacity="0.5"/><circle cx="1520" cy="480" r="2" opacity="0.6"/>
+  </g>
+  <!-- orbit + satellite -->
+  <ellipse cx="1160" cy="500" rx="430" ry="170" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="3" transform="rotate(-18 1160 500)"/>
+  <g transform="rotate(-18 1430 380)">
+    <rect x="1395" y="360" width="70" height="42" rx="8" fill="#E2E8F0"/>
+    <rect x="1315" y="366" width="70" height="30" rx="6" fill="#2563EB"/>
+    <rect x="1475" y="366" width="70" height="30" rx="6" fill="#2563EB"/>
+  </g>
+  <!-- delta landmass -->
+  <path d="M880 1000 C900 760 980 640 1080 560 C1150 505 1240 520 1300 590 C1370 670 1340 790 1420 860 C1480 915 1540 940 1600 950 L1600 1000 Z" fill="#0E3B2A" opacity="0.9"/>
+  <path d="M1010 1000 C1040 840 1110 730 1190 660" fill="none" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1230 1000 C1240 880 1290 780 1360 720" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+  <text x="120" y="300" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="8" fill="#34D399">FIGMA · a2i UI DESIGN CHALLENGE</text>
+  <text x="115" y="445" font-family="Arial, Helvetica, sans-serif" font-size="138" font-weight="900" letter-spacing="-2" fill="#FFFFFF">SPARR<tspan fill="#10B981">SO</tspan></text>
+  <text x="120" y="540" font-family="Arial, Helvetica, sans-serif" font-size="48" fill="#C7D2DC">মহাকাশ থেকে বাংলাদেশ</text>
+  <text x="120" y="605" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#8FA3B3">Bangladesh from Space — website redesign</text>
+  <rect x="122" y="650" width="120" height="8" rx="4" fill="url(#accent)"/>
+  <text x="120" y="730" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#8FA3B3">4 screens · Desktop + Mobile · Bangla-first UX</text>
+</svg>

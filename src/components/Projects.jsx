@@ -2,9 +2,9 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import studynookImg from '../assets/studynook-cover.svg';
 import turfhubImg from '../assets/turfhub-cover.svg';
+import sparrsoImg from '../assets/sparrso-cover.svg';
 import project1Img from '../assets/Project-1.png';
 import project2Img from '../assets/Project-2.png';
-import project3Img from '../assets/Project-3.png';
 import ProjectModal from './ProjectModal';
 
 
@@ -56,6 +56,7 @@ const ProjectCard = ({ project, onOpenModal }) => {
         <div className="space-y-8">
           <div className="flex items-center gap-4">
             <span className="text-[10px] font-black text-brand-emerald tracking-[0.5em] uppercase px-3 py-1 bg-brand-emerald/10 rounded-full">{year}</span>
+            {project.type && <span className="text-[10px] font-black text-gray-400 tracking-[0.3em] uppercase px-3 py-1 border border-white/10 rounded-full">{project.type}</span>}
             <div className="h-[1px] flex-grow bg-white/5"></div>
           </div>
 
@@ -114,14 +115,16 @@ const Projects = () => {
   const projects = [
     {
       title: "StudyNook",
+      type: "Full-Stack Web App",
       tagline: "A full-stack study room booking system — browse rooms, book a time slot, and manage your bookings and listings.",
-      description: "StudyNook is a complete booking application built with Next.js, Node.js, Express.js, and MongoDB, deployed live on Vercel. It includes REST API endpoints for room listings and bookings, authentication with Better Auth, Google OAuth, and JWT-based HTTP-only cookies, and a responsive interface with search and filters.",
+      description: "My strongest project: a complete booking application with a Next.js client, a Node.js/Express server, and a MongoDB database, deployed live on Vercel with real authentication and double-booking protection.",
+      about: "StudyNook solves a real campus problem: students need quiet study rooms, but finding a free room and reserving it without clashing with someone else is messy. I built the whole product end to end — a Next.js frontend, a separate Node.js and Express.js backend with REST API endpoints for room listings and bookings, and MongoDB for data. Users sign in with Better Auth (email/password or Google OAuth, with JWT-based HTTP-only cookies), search and filter rooms, book a time slot, and manage everything from My Bookings and My Listings. The server checks every booking against existing reservations, so the same room can never be double-booked for the same time.",
       features: [
         "Room Listings: Browse study rooms with search and filter functionality.",
-        "Booking with Conflict Checks: Time-conflict detection prevents double-booking the same room.",
+        "Booking with Conflict Checks: Server-side time-conflict detection prevents double-booking the same room.",
         "My Bookings & My Listings: Signed-in users manage their own bookings and room listings.",
         "Authentication: Better Auth with Google OAuth and JWT-based HTTP-only cookies, including auth validation.",
-        "Full-Stack Architecture: Separate Next.js client and Node.js/Express server, both on GitHub."
+        "Full-Stack Architecture: Separate Next.js client and Node.js/Express server, both open on GitHub, deployed live on Vercel."
       ],
       challenges: "The core challenge was preventing double-bookings: booking requests are checked against existing reservations for the same room and time slot on the server before they are confirmed, so two users cannot reserve the same slot.",
       link: "https://studynook-a9.vercel.app/",
@@ -134,13 +137,15 @@ const Projects = () => {
     },
     {
       title: "Tiles Gallery",
-      tagline: "An interactive web application to explore, filter, and manage modern tile and surface collections.",
-      description: "Tiles Gallery provides a digital showcase for interior designers, homeowners, and contractors to browse tile categories, view material specifications, and save favorites in a responsive, modern web platform.",
+      type: "Frontend Web App",
+      tagline: "An interactive gallery to explore, filter, and manage modern tile and surface collections.",
+      description: "A visual product-gallery experience for interior designers, homeowners, and contractors — browse tile categories, check material specifications and finishes, and save favorites, with secure sign-in.",
+      about: "Tiles Gallery is a digital showcase for tile and surface collections. Instead of a plain product list, it is designed like a designer's catalogue: large imagery, categories by material and finish, and detailed specification views for each tile. Users can search and filter by name, material, category, finish, and price range, sign in securely with Better Auth (email/password or Google), and save favorites. It is built with Next.js and JavaScript, styled with Tailwind CSS, DaisyUI, and HeroUI, and animated with Framer Motion for a smooth, responsive browsing experience on any device.",
       features: [
         "Search & Filter: Search tiles by name, material, category, finish, and price range.",
         "User Authentication: Secure email/password and Google login powered by Better Auth.",
-        "Responsive & Interactive UI: Modern layout built with smooth animations and responsive components.",
-        "Material Specifications: View detailed specifications and finishes for each tile product."
+        "Material Specifications: Detailed specification and finish view for each tile product.",
+        "Responsive & Animated UI: Smooth Framer Motion animations and a layout that adapts from mobile to desktop."
       ],
       challenges: "Combining rich tile imagery with fast browsing meant keeping search and filtering responsive while the gallery stays visual — solved with a clean category/filter structure and animated, lightweight cards.",
       link: "https://tiles-gallery-a8-three.vercel.app",
@@ -150,34 +155,58 @@ const Projects = () => {
       imageSrc: project1Img
     },
     {
-      title: "TurfHub",
-      tagline: "UI/UX design and product analysis for a sports turf booking platform (team project).",
-      description: "TurfHub is a team UI/UX project for booking sports turfs. We analyzed requirements, defined the core features and user flows, and designed wireframes and an interactive prototype in Figma.",
+      title: "SPARRSO Redesign",
+      type: "Figma · UI/UX Design",
+      tagline: "“মহাকাশ থেকে বাংলাদেশ” (Bangladesh from Space) — a Bangla-first redesign of the SPARRSO government website for the a2i UI Design Challenge.",
+      description: "A solo Figma design entry for the a2i UI Design Challenge: 4 screens (homepage and flood-map inner page, desktop and mobile) that present SPARRSO's real content in plain Bangla citizens can actually use.",
+      about: "SPARRSO is Bangladesh's space research and remote sensing organization, but its website is hard for ordinary citizens to understand. For the a2i UI Design Challenge, I redesigned it solo in Figma around one idea — “মহাকাশ থেকে বাংলাদেশ” (Bangladesh from Space): a dark satellite-view hero of the Bangladesh delta, then plain-Bangla paths to the things citizens actually need, like historical flood and inundation maps (ঐতিহাসিক বন্যা ও প্লাবন মানচিত্র), research divisions, notices, and how to request data. The entry is exactly 4 screens — homepage desktop and mobile, plus the flood-map inner page desktop and mobile. I audited the real SPARRSO site first, so the design keeps its true content (13 divisions and 6 branches, historical archive maps, the manual data-request process) and makes no fake real-time claims — sample data is honestly labelled নমুনা তথ্য. The design focuses on visual quality, Bangla readability, accessibility, and mobile responsiveness.",
       features: [
-        "Requirement Analysis: Defined core features for turf discovery and booking as a team.",
-        "User Flows: Mapped the booking journey from finding a turf to confirming a slot.",
+        "4 Challenge Screens: Homepage and flood-map inner page, each in desktop and mobile versions, designed in Figma.",
+        "Bangla-First UX: Plain-Bangla navigation and search (e.g. বন্যার মানচিত্র, আমন ধান, উপকূল) for non-technical citizens.",
+        "Content Audit: Based on the real SPARRSO website — true divisions, historical maps, and data-request steps, with no invented services.",
+        "Honest Data Design: Historical/archive labelling and নমুনা তথ্য (sample data) markers instead of fake live-data claims.",
+        "Accessible & Responsive: Readable Bangla typography, clear hierarchy, and layouts designed for both large and small screens."
+      ],
+      challenges: "The hardest part was honesty plus beauty: government content must stay unchanged, yet the design had to feel world-class. I solved it by researching the real site first, then building a satellite-imagery visual identity around only the services SPARRSO truly offers.",
+      link: "https://www.figma.com/design/84G5YSyMgF3pK0V68EjAlW/",
+      linkLabel: "View in Figma",
+      stack: "Figma, UI/UX Design, Bangla Typography, Responsive Design, Accessibility, Content Audit",
+      year: "2026",
+      imageSrc: sparrsoImg
+    },
+    {
+      title: "TurfHub",
+      type: "Figma · UI/UX Design",
+      tagline: "UI/UX design and product analysis for a sports turf booking platform (team project).",
+      description: "A team Figma project: we analyzed requirements for booking sports turfs, defined the core features and user flows, and designed wireframes and a clickable prototype.",
+      about: "TurfHub is a team UI/UX project for a sports turf booking platform — the kind of app players in Dhaka use to find a ground, pick a time slot, and book it. My work covered the product side as much as the screens: analyzing requirements with the team, defining the core features, and mapping the user flow from discovering a turf to confirming a booking. We then turned those flows into wireframes to validate the structure, and finally into an interactive Figma prototype of the main screens. A project document records the analysis behind the design, so the work shows product thinking — requirements, flows, and decisions — not just pretty screens.",
+      features: [
+        "Requirement Analysis: Defined core features for turf discovery, slot selection, and booking as a team.",
+        "User Flows: Mapped the full booking journey from finding a turf to confirming a slot.",
         "Wireframing: Low-fidelity layouts to validate structure before visual design.",
-        "Interactive Prototype: Clickable Figma prototype of the main screens and flows."
+        "Interactive Prototype: Clickable Figma prototype of the main screens and flows.",
+        "Project Documentation: Written analysis of requirements and design decisions alongside the prototype."
       ],
       challenges: "The challenge was turning a booking idea into a flow a first-time user can finish without help — keeping turf selection, time-slot choice, and confirmation to a small number of clear steps.",
       link: "https://www.figma.com/proto/qagbpSZd0AmyHqNR0LgWJ5/TurfHub?node-id=328-3861&t=N1a6fhPfnBiTuhNe-1&starting-point-node-id=328%3A3861",
       linkLabel: "View Prototype",
       github: "https://docs.google.com/document/d/1WZwDjxyr6pc1jpmqzCHID60ZX2pEywaHrrm_yr3RPy8/edit?usp=sharing",
       githubLabel: "Project Document",
-      stack: "Figma, Google Stitch, UI/UX Design, User Flows, Wireframing, Prototyping",
+      stack: "Figma, Google Stitch, UI/UX Design, User Flows, Wireframing, Prototyping, Requirement Analysis",
       year: "2026",
       imageSrc: turfhubImg
     },
     {
       title: "Dragon News Next",
-      tagline: "A responsive, modern news platform with categorized articles, breaking headlines, and localized updates.",
-      description: "Dragon News provides an intuitive digital reading experience for staying informed with categorized coverage — International, National, Sports, Business, Tech, and more — built with modern performance and scalability in mind.",
+      type: "Frontend Web App",
+      tagline: "A responsive news platform with categorized articles, breaking headlines, and localized updates.",
+      description: "A Next.js news-reading experience: categorized coverage (International, National, Sports, Business, Tech), a breaking-headline ticker, and dedicated article pages that stay readable on every screen.",
+      about: "Dragon News Next is a modern news platform built with Next.js. Readers browse categorized coverage — International, National, Sports, Business, Tech, and more — follow breaking headlines in a top ticker, and open dedicated article pages for in-depth reading with media. A dynamic date display keeps the front page feeling current, and the whole layout is responsive, so category navigation, headlines, and articles stay clear from mobile to desktop. It is styled with Tailwind CSS, DaisyUI, and HeroUI.",
       features: [
         "Categorized News Feed: Explore news by categories such as International, National, Sports, Business, and Tech.",
         "Breaking Headlines: Top ticker/banner highlighting critical breaking news and updates.",
-        "Fully Responsive UI: Optimized viewing experience across mobile, tablet, and desktop screens.",
         "Detailed News View: Dedicated pages for in-depth article reading with media integration.",
-        "Dynamic Date Display: Integrated date/time tracker and localized context updates."
+        "Fully Responsive UI: Optimized viewing experience across mobile, tablet, and desktop screens."
       ],
       challenges: "Keeping a content-heavy news layout readable on every screen size — category navigation, headline ticker, and article pages all had to stay clear from mobile to desktop.",
       link: "https://dragon-news-next-phi.vercel.app/",
@@ -185,24 +214,6 @@ const Projects = () => {
       stack: "Next.js, Tailwind CSS, DaisyUI, HeroUI",
       year: "2026",
       imageSrc: project2Img
-    },
-    {
-      title: "KenKeeper",
-      tagline: "A personal relationship manager that helps you stay meaningfully connected with your friends.",
-      description: "KenKeeper helps you track interactions, milestones, and the health of your friendships over time, so important connections do not quietly fade. It focuses on a clean user experience and efficient data handling for storing and retrieving contact information.",
-      features: [
-        "Friend & Contact Management: Store and organize the people you want to stay connected with.",
-        "Interaction Tracking: Record interactions so you can see who you have not reached out to in a while.",
-        "Milestones: Keep track of important dates and moments for each friend.",
-        "Fully Responsive Design: Optimized for mobile, tablet, and desktop devices.",
-        "Dynamic UX & Fast Performance: Smooth navigation and lightweight rendering for fast load times."
-      ],
-      challenges: "Turning 'stay in touch' into something measurable — the interface surfaces interaction recency and milestones at a glance instead of burying them in plain contact lists.",
-      link: "https://kenkeeper-plum.vercel.app",
-      github: "https://github.com/kazikomol/b-13-assignment-7",
-      stack: "React, React Router, Tailwind CSS, DaisyUI, JavaScript, React Icons",
-      year: "2026",
-      imageSrc: project3Img
     }
   ];
 
