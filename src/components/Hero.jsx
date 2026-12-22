@@ -80,9 +80,9 @@ const IntroOverlay = () => {
         >
           <motion.p
             initial={{ opacity: 0, y: -30, letterSpacing: '0.6em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '0.38em' }}
             transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[11%] left-0 right-0 text-center text-white font-black uppercase text-[clamp(1rem,3.4vw,2.6rem)] z-[18] px-4"
+            className="absolute top-[11%] left-0 right-0 text-center text-white/95 font-medium uppercase text-[clamp(0.8rem,1.7vw,1.45rem)] z-[18] px-4" style={{ fontFamily: "'Oswald', sans-serif" }}
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
