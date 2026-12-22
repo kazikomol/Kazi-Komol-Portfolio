@@ -89,7 +89,7 @@ const IntroOverlay = () => {
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
-          <div aria-hidden="true" className="absolute inset-x-0 top-[21%] flex justify-center whitespace-nowrap z-10 select-none">
+          <div aria-hidden="true" className="absolute inset-x-0 top-[19%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
               <motion.span key={i}
                 initial={{ y: 160, opacity: 0, rotateX: -60 }}
@@ -122,6 +122,7 @@ const IntroOverlay = () => {
             transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[82vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
           />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[42%] z-[25] pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.18) 68%, transparent 100%)' }} />
         </motion.div>
       )}
     </AnimatePresence>
