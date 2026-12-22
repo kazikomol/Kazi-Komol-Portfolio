@@ -53,11 +53,14 @@ const Typewriter = ({ words }) => {
 };
 
 
+let introPlayedOnce = false;
 const IntroOverlay = () => {
   const [show, setShow] = useState(() => {
+    if (introPlayedOnce) return false;
     try {
       if (window.location.hash) return false;
     } catch (e) {}
+    introPlayedOnce = true;
     return true;
   });
   useEffect(() => {
