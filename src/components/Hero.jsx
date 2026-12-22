@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import portfolioCover from '../assets/portfolio-cover.jpg';
 
 const Typewriter = ({ words }) => {
   const [index, setIndex] = useState(0);
@@ -98,7 +99,7 @@ const Hero = () => {
       ref={containerRef}
       className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-12 overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center relative z-10">
+      <div className="max-w-5xl mx-auto flex flex-col items-center justify-center relative z-10 w-full">
 
         {/* Name Title */}
         <h1 ref={titleRef} className="text-[clamp(3.2rem,8vw,6.5rem)] font-black leading-[0.95] tracking-tighter mb-4 perspective-1000">
@@ -112,6 +113,64 @@ const Hero = () => {
           FULL STACK DEVELOPER & UI/UX DESIGNER
           <span className="w-6 h-[1px] bg-brand-emerald/50"></span>
         </h2>
+
+
+        {/* Animated background words */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[130vw] z-0 overflow-hidden">
+          <motion.div
+            initial={{ x: '4%' }}
+            animate={{ x: ['4%', '-4%', '4%'] }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex justify-center whitespace-nowrap text-[clamp(5rem,16vw,15rem)] font-black leading-none tracking-tighter text-transparent"
+            style={{ WebkitTextStroke: '2px rgba(16,185,129,0.28)' }}
+          >
+            {'PORTFOLIO'.split('').map((letter, i) => (
+              <motion.span
+                key={i}
+                initial={{ y: 120, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.7 + i * 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </motion.div>
+          <motion.div
+            initial={{ x: '-3%' }}
+            animate={{ x: ['-3%', '3%', '-3%'] }}
+            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex justify-center whitespace-nowrap text-[clamp(2.5rem,7vw,6rem)] font-black leading-none tracking-tight text-brand-emerald/10"
+          >
+            {'DEVELOPER · DESIGNER · DEVELOPER · DESIGNER'.split('').map((letter, i) => (
+              <motion.span
+                key={i}
+                initial={{ y: 60, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 1.1 + i * 0.03, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {letter === ' ' ? '\u00A0' : letter}
+              </motion.span>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Portfolio cover image — arrives after name and background words */}
+        <motion.div
+          initial={{ opacity: 0, y: 90, scale: 0.94, clipPath: 'inset(18% 8% 18% 8% round 24px)' }}
+          animate={{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
+          transition={{ delay: 1.5, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 w-full max-w-3xl mb-10"
+        >
+          <motion.img
+            src={portfolioCover}
+            alt="Kazi Komol — Full-Stack Developer & UI/UX Designer portfolio cover"
+            className="w-full rounded-3xl border border-brand-emerald/40 shadow-[0_0_60px_rgba(16,185,129,0.35)]"
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2.8 }}
+          />
+        </motion.div>
 
         {/* Dynamic Typewriter Animation */}
         <div ref={subtitleRef} className="mb-10 min-h-[3.5rem] flex items-center justify-center">
