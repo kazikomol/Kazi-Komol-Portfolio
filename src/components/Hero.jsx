@@ -71,9 +71,14 @@ const IntroOverlay = () => {
     if (!show) return;
     const t = setTimeout(() => setShow(false), 5200);
     const ctx = gsap.context(() => {
-      gsap.fromTo('.intro-letter',
-        { clipPath: 'inset(100% 0 0 0)', y: 90, scale: 1.25, opacity: 0, filter: 'blur(10px)' },
-        { clipPath: 'inset(0% 0 0 0)', y: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.3, delay: 0.7, stagger: { each: 0.09, from: 'center' }, ease: 'power4.out' });
+      const letters = gsap.utils.toArray('.intro-letter');
+      letters.forEach((el, i) => {
+        gsap.fromTo(el,
+          { x: (i - 4) * 90, y: (i % 2 ? -140 : 140), rotation: (i - 4) * 14, opacity: 0, color: 'rgba(20,185,130,0)', filter: 'blur(8px)' },
+          { x: 0, y: 0, rotation: 0, opacity: 1, filter: 'blur(0px)', duration: 1.25, delay: 0.65 + Math.abs(i - 4) * 0.07, ease: 'expo.out' });
+        gsap.to(el, { color: '#14b982', duration: 0.55, delay: 1.55 + i * 0.09, ease: 'power2.inOut' });
+      });
+      gsap.to('.intro-word', { x: 6, duration: 0.05, delay: 2.45, repeat: 5, yoyo: true, ease: 'none', onComplete: () => gsap.set('.intro-word', { x: 0 }) });
     });
     return () => { clearTimeout(t); ctx.revert(); };
   }, [show]);
