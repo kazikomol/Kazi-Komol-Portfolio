@@ -181,15 +181,9 @@ const Hero = () => {
       <div className="max-w-4xl mx-auto flex flex-col items-center justify-center relative z-10 w-full">
 
         {/* Name Title */}
-        <h1 ref={titleRef} aria-label="Kazi Komol" className="mb-4 flex justify-center">
-          <motion.img
-            src={signatureLogo}
-            alt="Kazi Komol"
-            initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
-            animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
-            transition={{ duration: 2.2, ease: 'easeInOut', delay: 0.3 }}
-            className="w-[min(88vw,620px)] h-auto"
-          />
+        <h1 ref={titleRef} className="text-[clamp(3.2rem,8vw,6.5rem)] font-black leading-[0.95] tracking-tighter mb-4 perspective-1000">
+          <span className="hero-title-word inline-block mr-4">KAZI</span>
+          <span className="hero-title-word inline-block text-brand-emerald">KOMOL</span>
         </h1>
 
         {/* Designation Badge */}
