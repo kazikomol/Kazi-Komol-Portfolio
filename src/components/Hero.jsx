@@ -53,11 +53,19 @@ const Typewriter = ({ words }) => {
 
 
 const IntroOverlay = () => {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(() => {
+    try {
+      if (sessionStorage.getItem('introSeen')) return false;
+      if (window.location.hash) return false;
+    } catch (e) {}
+    return true;
+  });
   useEffect(() => {
+    if (!show) return;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
     const t = setTimeout(() => setShow(false), 5200);
     return () => clearTimeout(t);
-  }, []);
+  }, [show]);
   return (
     <AnimatePresence>
       {show && (
