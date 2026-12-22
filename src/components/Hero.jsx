@@ -124,7 +124,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: 180, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[74vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
+            className="absolute bottom-[4%] left-0 right-0 mx-auto z-20 h-[74vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
           />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[55%] z-[25] pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.78) 38%, rgba(0,0,0,0.35) 68%, transparent 100%)' }} />
         </motion.div>
