@@ -94,7 +94,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: 90, scale: 0.92, clipPath: 'inset(16% 10% 16% 10% round 24px)' }}
             animate={{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
             transition={{ delay: 2.3, duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-2xl rounded-3xl border border-brand-emerald/40 shadow-[0_0_70px_rgba(16,185,129,0.4)] -mt-[6vw]"
+            className="relative z-10 w-full max-w-xl rounded-3xl border border-brand-emerald/40 shadow-[0_0_70px_rgba(16,185,129,0.4)] -mt-[6vw]"
           />
         </motion.div>
       )}
