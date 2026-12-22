@@ -103,6 +103,31 @@ const IntroOverlay = () => {
             Hi, I&apos;m Kazi Komol
           </motion.p>
 
+          {/* Animated back-glow so body is visible */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: [0, 1, 0.75, 1], scale: [0.7, 1.05, 0.98, 1.05] }}
+            transition={{ delay: 1.7, duration: 3.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+            className="absolute bottom-[2%] left-0 right-0 mx-auto z-[15] h-[68vh] w-[68vh] max-w-[92vw] rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.55) 0%, rgba(16,185,129,0.28) 42%, rgba(16,185,129,0.08) 62%, transparent 72%)', filter: 'blur(6px)' }}
+          />
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, rotate: 0 }}
+            animate={{ opacity: 0.8, rotate: 360 }}
+            transition={{ opacity: { delay: 1.9, duration: 0.8 }, rotate: { duration: 14, repeat: Infinity, ease: 'linear' } }}
+            className="absolute bottom-[6%] left-0 right-0 mx-auto z-[16] h-[60vh] w-[60vh] max-w-[88vw] rounded-full"
+            style={{ background: 'conic-gradient(from 0deg, transparent 0deg, rgba(52,255,190,0.35) 55deg, transparent 120deg, rgba(16,185,129,0.25) 210deg, transparent 300deg)', WebkitMaskImage: 'radial-gradient(circle, transparent 58%, black 60%, black 72%, transparent 76%)', maskImage: 'radial-gradient(circle, transparent 58%, black 60%, black 72%, transparent 76%)' }}
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.45, 0.9, 0.45], scaleX: [0.9, 1.08, 0.9] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute bottom-[1%] left-0 right-0 mx-auto z-[17] h-[9vh] w-[62vh] max-w-[90vw] rounded-[100%]"
+            style={{ background: 'radial-gradient(ellipse, rgba(52,255,190,0.55), rgba(16,185,129,0.18) 55%, transparent 72%)', filter: 'blur(10px)' }}
+          />
+
           {/* Cutout portrait in front */}
           <motion.img
             src={heroCutout}
@@ -110,7 +135,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: 180, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[72vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
+            className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[72vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
           />
         </motion.div>
       )}
