@@ -75,10 +75,6 @@ const IntroOverlay = () => {
         { y: 220, opacity: 0, rotateX: -90, filter: 'blur(14px)', transformPerspective: 900 },
         { y: 0, opacity: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.15, delay: 0.7, stagger: 0.09, ease: 'expo.out' });
       gsap.to('.intro-word', { scaleY: 1.52, duration: 2.4, delay: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: 'top center' });
-      gsap.fromTo('.intro-sweep', { x: '-130%', opacity: 0 }, { x: '130%', opacity: 1, duration: 1.8, delay: 2.0, ease: 'power3.inOut' });
-      gsap.utils.toArray('.intro-particle').forEach((el, i) => {
-        gsap.to(el, { y: -90 - (i % 5) * 22, x: (i % 2 ? 26 : -26), opacity: 0, duration: 3.4 + (i % 4) * 0.7, delay: 0.6 + i * 0.16, repeat: -1, ease: 'sine.out' });
-      });
       gsap.fromTo('.intro-letter',
         { textShadow: '0 0 0px rgba(20,185,130,0)' },
         { textShadow: '0 0 42px rgba(20,185,130,0.55)', duration: 1.6, delay: 1.8, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
@@ -133,11 +129,6 @@ const IntroOverlay = () => {
             className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[82vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
           />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[42%] z-[25] pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.18) 68%, transparent 100%)' }} />
-          <div aria-hidden="true" className="intro-sweep absolute top-0 bottom-0 left-0 w-[45%] z-[26] pointer-events-none" style={{ background: 'linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.10) 45%, rgba(20,185,130,0.16) 55%, transparent 100%)', transform: 'translateX(-130%)' }} />
-          {Array.from({ length: 22 }).map((_, i) => (
-            <span key={i} aria-hidden="true" className="intro-particle absolute z-[24] rounded-full pointer-events-none" style={{ left: `${6 + (i * 41) % 88}%`, bottom: `${8 + (i * 17) % 42}%`, width: i % 3 === 0 ? 5 : 3, height: i % 3 === 0 ? 5 : 3, background: 'rgba(52,255,190,0.85)', boxShadow: '0 0 12px rgba(20,185,130,0.9)', opacity: 0.85 }} />
-          ))}
-          <div aria-hidden="true" className="absolute inset-0 z-[27] pointer-events-none opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 0.6px, transparent 0.6px)', backgroundSize: '4px 4px' }} />
         </motion.div>
       )}
     </AnimatePresence>
