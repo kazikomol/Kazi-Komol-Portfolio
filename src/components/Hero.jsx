@@ -63,7 +63,7 @@ const IntroOverlay = () => {
       {show && (
         <motion.div
           className="fixed inset-0 z-[100] overflow-hidden"
-          style={{ background: 'radial-gradient(ellipse at 50% 62%, #1fd67f 0%, #0da968 34%, #067a4c 58%, #043d29 82%, #02241a 100%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 68%, #17613c 0%, #0a3d27 30%, #052417 52%, #020a06 78%, #010302 100%)' }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
@@ -85,8 +85,8 @@ const IntroOverlay = () => {
                 initial={{ y: 160, opacity: 0, rotateX: -60 }}
                 animate={{ y: 0, opacity: 1, rotateX: 0 }}
                 transition={{ delay: 0.8 + i * 0.09, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block font-black leading-none tracking-tighter text-[#2bff88] text-[clamp(4.5rem,16.5vw,16rem)]"
-                style={{ textShadow: '0 0 35px rgba(43,255,136,0.55)' }}
+                className="inline-block font-black leading-none tracking-tighter text-[#0cc46e] text-[clamp(4.5rem,16.5vw,16rem)]"
+                style={{ textShadow: 'none' }}
               >
                 {l}
               </motion.span>
