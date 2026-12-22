@@ -101,7 +101,7 @@ const IntroOverlay = () => {
           <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
               <span key={i}
-                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0 }}
+                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '2px rgba(209,250,229,0.9)', paintOrder: 'stroke fill' }}
               >{l}</span>
             ))}
           </div>
