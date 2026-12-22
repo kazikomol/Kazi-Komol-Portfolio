@@ -89,7 +89,7 @@ const IntroOverlay = () => {
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
-          <div aria-hidden="true" className="absolute inset-x-0 top-[19%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
+          <div aria-hidden="true" className="absolute inset-x-0 top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
               <motion.span key={i}
                 initial={{ y: 160, opacity: 0, rotateX: -60 }}
