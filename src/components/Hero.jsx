@@ -75,6 +75,7 @@ const IntroOverlay = () => {
         { y: 220, opacity: 0, rotateX: -90, filter: 'blur(14px)', transformPerspective: 900 },
         { y: 0, opacity: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.15, delay: 0.7, stagger: 0.09, ease: 'expo.out' });
       gsap.to('.intro-word', { scaleY: 1.52, duration: 2.4, delay: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: 'top center' });
+      gsap.to('.intro-letter', { webkitTextStrokeColor: '#ffffff', filter: 'drop-shadow(0 0 18px rgba(125,255,220,0.95)) drop-shadow(0 6px 22px rgba(20,185,130,0.55))', duration: 0.9, delay: 2.2, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       gsap.fromTo('.intro-letter',
         { textShadow: '0 0 0px rgba(20,185,130,0)' },
         { textShadow: '0 0 42px rgba(20,185,130,0.55)', duration: 1.6, delay: 1.8, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
