@@ -39,7 +39,7 @@ const ProjectCard = ({ project, onOpenModal }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative glass-dark rounded-[2.5rem] p-8 sm:p-12 border border-white/5 overflow-hidden transition-all duration-700 hover:border-brand-emerald/40 hover:shadow-[0_0_100px_rgba(16,185,129,0.1)]"
+      className="group relative glass-dark rounded-[1.5rem] sm:rounded-[2.5rem] p-5 sm:p-12 border border-white/5 overflow-hidden transition-all duration-700 hover:border-brand-emerald/40 hover:shadow-[0_0_100px_rgba(16,185,129,0.1)]"
     >
       <motion.div
         className="absolute inset-0 pointer-events-none z-0"
@@ -59,7 +59,7 @@ const ProjectCard = ({ project, onOpenModal }) => {
             <div className="h-[1px] flex-grow bg-white/5"></div>
           </div>
 
-          <h3 className="text-4xl md:text-5xl font-black tracking-tighter leading-none group-hover:text-brand-emerald transition-colors duration-500 uppercase">{title}</h3>
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-black break-words tracking-tighter leading-none group-hover:text-brand-emerald transition-colors duration-500 uppercase">{title}</h3>
 
           <p className="text-gray-400 text-lg leading-relaxed">
             {description}
@@ -204,7 +204,7 @@ const Projects = () => {
   ];
 
   return (
-    <section className="py-32 px-6 relative" id="projects">
+    <section className="py-20 sm:py-32 px-4 sm:px-6 relative" id="projects">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col items-center mb-24 text-center">
           <div className="inline-flex items-center space-x-4 mb-6">
@@ -212,7 +212,7 @@ const Projects = () => {
             <span className="text-brand-emerald uppercase tracking-[0.3em] text-[10px] font-bold">Featured Work</span>
             <span className="w-12 h-[1px] bg-brand-emerald"></span>
           </div>
-          <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase">SELECTED <span className="text-brand-emerald">PROJECTS</span></h2>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter uppercase">SELECTED <span className="text-brand-emerald">PROJECTS</span></h2>
         </div>
 
         <div className="grid grid-cols-1 gap-32">

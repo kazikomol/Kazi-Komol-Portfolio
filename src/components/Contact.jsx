@@ -56,7 +56,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="py-32 px-6 relative overflow-hidden" id="contact">
+    <section className="py-20 sm:py-32 px-4 sm:px-6 relative overflow-hidden" id="contact">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-start relative z-10">
         <div ref={headingRef} className="space-y-12">
           <div className="inline-flex items-center space-x-4">
@@ -64,7 +64,7 @@ const Contact = () => {
             <span className="text-brand-emerald uppercase tracking-[0.3em] text-[10px] font-bold">Get In Touch</span>
           </div>
 
-          <h2 className="contact-heading text-6xl md:text-8xl font-black tracking-tighter leading-[0.9]">
+          <h2 className="contact-heading text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.9]">
             <span className="block overflow-hidden">
               <span className="block">LET'S BUILD</span>
             </span>
@@ -112,7 +112,7 @@ const Contact = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="glass-dark p-12 rounded-[2.5rem] border border-white/5 shadow-2xl"
+          className="glass-dark p-6 sm:p-12 rounded-[2.5rem] border border-white/5 shadow-2xl"
         >
           <form className="space-y-10" onSubmit={handleSubmit}>
             <motion.div variants={itemVariants} className="space-y-3 group">

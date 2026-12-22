@@ -92,14 +92,14 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: -30, letterSpacing: '0.6em' }}
             animate={{ opacity: 1, y: 0, letterSpacing: '0.38em' }}
             transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[11%] left-0 right-0 text-center text-white/95 font-medium uppercase text-[clamp(0.8rem,1.7vw,1.45rem)] z-[18] px-4" style={{ fontFamily: "'Oswald', sans-serif" }}
+            className="absolute top-[11%] left-0 right-0 text-center text-white/95 font-medium uppercase text-[0.65rem] leading-relaxed sm:text-[clamp(0.8rem,1.7vw,1.45rem)] z-[18] px-6" style={{ fontFamily: "'Oswald', sans-serif" }}
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
-          <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
+          <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[26%] sm:top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
               <span key={i}
-                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[13.5vw] sm:text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '5px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
+                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[13.5vw] sm:text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '3px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
               >{l}</span>
             ))}
           </div>
@@ -182,12 +182,12 @@ const Hero = () => {
     <IntroOverlay />
     <header
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-12 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-24 sm:pt-20 pb-12 overflow-hidden"
     >
       <div className="max-w-4xl mx-auto flex flex-col items-center justify-center relative z-10 w-full">
 
         {/* Name Title */}
-        <h1 ref={titleRef} className="text-[clamp(3.2rem,8vw,6.5rem)] font-black leading-[0.95] tracking-tighter mb-4 perspective-1000">
+        <h1 ref={titleRef} className="text-[clamp(2.4rem,11vw,6.5rem)] font-black leading-[0.95] tracking-tighter mb-4 perspective-1000">
           <span className="hero-title-word inline-block mr-4">KAZI</span>
           <span className="hero-title-word inline-block text-brand-emerald">KOMOL</span>
         </h1>
