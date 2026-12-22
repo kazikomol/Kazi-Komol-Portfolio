@@ -63,7 +63,7 @@ const IntroOverlay = () => {
       {show && (
         <motion.div
           className="fixed inset-0 z-[100] overflow-hidden"
-          style={{ background: 'radial-gradient(ellipse at 50% 85%, rgba(16,185,129,0.35), transparent 55%), radial-gradient(ellipse at center, #06231a 0%, #030a07 70%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 62%, #1fd67f 0%, #0da968 34%, #067a4c 58%, #043d29 82%, #02241a 100%)' }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
