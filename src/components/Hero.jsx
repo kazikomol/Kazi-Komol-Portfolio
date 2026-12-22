@@ -72,36 +72,26 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: -30, letterSpacing: '0.6em' }}
             animate={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
             transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[17%] left-0 right-0 text-center text-white font-bold uppercase text-[clamp(0.8rem,2.6vw,1.9rem)] z-20 px-4"
+            className="absolute top-[11%] left-0 right-0 text-center text-white font-black uppercase text-[clamp(1rem,3.4vw,2.6rem)] z-[18] px-4"
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
 
           {/* Giant PORTFOLIO behind */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-[27%] flex justify-center whitespace-nowrap z-10 select-none">
+          <div aria-hidden="true" className="absolute inset-x-0 top-[21%] flex justify-center whitespace-nowrap z-10 select-none">
             {'PORTFOLIO'.split('').map((l, i) => (
               <motion.span
                 key={i}
                 initial={{ y: 160, opacity: 0, rotateX: -60 }}
                 animate={{ y: 0, opacity: 1, rotateX: 0 }}
                 transition={{ delay: 0.8 + i * 0.09, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block font-black leading-none tracking-tighter text-[#10b981] text-[clamp(4.5rem,15.5vw,15rem)]"
-                style={{ textShadow: '0 0 45px rgba(16,185,129,0.45)' }}
+                className="inline-block font-black leading-none tracking-tighter text-[#2bff88] text-[clamp(4.5rem,16.5vw,16rem)]"
+                style={{ textShadow: '0 0 35px rgba(43,255,136,0.55)' }}
               >
                 {l}
               </motion.span>
             ))}
           </div>
-
-          {/* Hi I'm script */}
-          <motion.p
-            initial={{ opacity: 0, x: 40, rotate: -8 }}
-            animate={{ opacity: 1, x: 0, rotate: -6 }}
-            transition={{ delay: 2.6, duration: 0.7, ease: 'easeOut' }}
-            className="absolute top-[24%] right-[10%] z-30 text-white italic font-serif text-[clamp(1rem,2.4vw,1.8rem)] hidden sm:block"
-          >
-            Hi, I&apos;m Kazi Komol
-          </motion.p>
 
           {/* Animated back-glow so body is visible */}
           <motion.div
@@ -135,7 +125,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: 180, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[72vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
+            className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[90vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
           />
         </motion.div>
       )}
