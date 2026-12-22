@@ -93,8 +93,8 @@ const IntroOverlay = () => {
             {'PORTFOLIO'.split('').map((l, i) => (
               <motion.span key={i}
                 initial={{ y: 160, opacity: 0, rotateX: -60 }}
-                animate={{ y: [0, -14, 0], opacity: 1, rotateX: 0, textShadow: ['0 0 0px rgba(20,185,130,0)', '0 0 34px rgba(20,185,130,0.75)', '0 0 0px rgba(20,185,130,0)'] }}
-                transition={{ delay: 0.8 + i * 0.09, duration: 2.6, repeat: Infinity, repeatDelay: 0.4, ease: 'easeInOut' }}
+                animate={{ y: 0, opacity: 1, rotateX: 0 }}
+                transition={{ delay: 0.8 + i * 0.09, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif" }}
               >{l}</motion.span>
             ))}
