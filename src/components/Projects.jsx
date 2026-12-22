@@ -91,13 +91,19 @@ const ProjectCard = ({ project, onOpenModal }) => {
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
               </div>
             </a>
+
+            {project.github && (
+              <a target='_blank' rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-brand-emerald font-black text-xs tracking-[0.3em] uppercase transition-colors interactive" href={project.github}>
+                <span>{project.githubLabel || 'GitHub'}</span>
+              </a>
+            )}
           </div>
         </div>
 
         <div className="aspect-[16/10] bg-[#0B1118] rounded-3xl shadow-2xl overflow-hidden relative border border-white/5 group-hover:border-brand-emerald/20 transition-all duration-700">
           <motion.img
-            style={{ y, scale: 1.2 }}
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-expo"
+            style={{}}
+            className="w-full h-full object-cover transition-all duration-1000 ease-expo"
             src={imageSrc}
             alt={title}
           />

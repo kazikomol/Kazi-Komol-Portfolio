@@ -95,9 +95,12 @@ const Contact = () => {
           <div className="pt-12 border-t border-white/5 space-y-4">
             <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Social Profiles</p>
             <div className="flex gap-8">
-              {['LinkedIn', 'GitHub', 'Instagram'].map((social) => (
-                <a key={social} href="#" className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 hover:text-brand-emerald transition-colors interactive">
-                  {social}
+              {[
+                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kazi-komol/' },
+                { label: 'GitHub', href: 'https://github.com/kazikomol' },
+              ].map((social) => (
+                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 hover:text-brand-emerald transition-colors interactive">
+                  {social.label}
                 </a>
               ))}
             </div>

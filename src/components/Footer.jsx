@@ -26,14 +26,19 @@ const Footer = () => {
         </motion.div>
 
         <div className="flex gap-6">
-          {['TW', 'LI', 'GH', 'IG'].map((social) => (
+          {[
+            { label: 'LI', href: 'https://www.linkedin.com/in/kazi-komol/' },
+            { label: 'GH', href: 'https://github.com/kazikomol' },
+          ].map((social) => (
             <motion.a
-              key={social}
+              key={social.label}
               whileHover={{ y: -5, color: '#10B981' }}
-              href="#"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[10px] font-black text-gray-500 tracking-widest interactive"
             >
-              {social}
+              {social.label}
             </motion.a>
           ))}
         </div>
