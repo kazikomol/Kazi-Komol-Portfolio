@@ -71,6 +71,13 @@ const IntroOverlay = () => {
     if (!show) return;
     const t = setTimeout(() => setShow(false), 5200);
     const ctx = gsap.context(() => {
+      const letters = gsap.utils.toArray('.intro-letter');
+      letters.forEach((el, i) => {
+        gsap.fromTo(el,
+          { x: (i - 4) * 90, y: (i % 2 ? -140 : 140), rotation: (i - 4) * 14, opacity: 0, color: 'rgba(20,185,130,0)', filter: 'blur(8px)' },
+          { x: 0, y: 0, rotation: 0, opacity: 1, filter: 'blur(0px)', duration: 1.25, delay: 0.65 + Math.abs(i - 4) * 0.07, ease: 'expo.out' });
+        gsap.to(el, { color: '#14b982', duration: 0.55, delay: 1.55 + i * 0.09, ease: 'power2.inOut' });
+      });
     });
     return () => { clearTimeout(t); ctx.revert(); };
   }, [show]);
@@ -94,7 +101,7 @@ const IntroOverlay = () => {
           <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
               <span key={i}
-                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 1, WebkitTextStroke: '5px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
+                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '5px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
               >{l}</span>
             ))}
           </div>
