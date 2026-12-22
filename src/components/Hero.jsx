@@ -70,7 +70,16 @@ const IntroOverlay = () => {
     }
     if (!show) return;
     const t = setTimeout(() => setShow(false), 5200);
-    return () => clearTimeout(t);
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.intro-letter',
+        { y: 220, opacity: 0, rotateX: -90, filter: 'blur(14px)', transformPerspective: 900 },
+        { y: 0, opacity: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.15, delay: 0.7, stagger: 0.09, ease: 'expo.out' });
+      gsap.to('.intro-word', { scaleY: 1.52, duration: 2.4, delay: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: 'top center' });
+      gsap.fromTo('.intro-letter',
+        { textShadow: '0 0 0px rgba(20,185,130,0)' },
+        { textShadow: '0 0 42px rgba(20,185,130,0.55)', duration: 1.6, delay: 1.8, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    });
+    return () => { clearTimeout(t); ctx.revert(); };
   }, [show]);
   return (
     <AnimatePresence>
@@ -89,14 +98,11 @@ const IntroOverlay = () => {
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
-          <div aria-hidden="true" className="absolute inset-x-0 top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
+          <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
-              <motion.span key={i}
-                initial={{ y: 160, opacity: 0, rotateX: -60 }}
-                animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                transition={{ delay: 0.8 + i * 0.09, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif" }}
-              >{l}</motion.span>
+              <span key={i}
+                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0 }}
+              >{l}</span>
             ))}
           </div>
           <motion.p
