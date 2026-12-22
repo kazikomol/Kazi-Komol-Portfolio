@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import portfolioCover from '../assets/portfolio-cover.jpg';
@@ -50,6 +50,58 @@ const Typewriter = ({ words }) => {
   );
 };
 
+
+const IntroOverlay = () => {
+  const [show, setShow] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setShow(false), 4600);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          className="fixed inset-0 z-[100] bg-[#050807] flex flex-col items-center justify-center overflow-hidden px-6"
+          exit={{ y: '-100%' }}
+          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+        >
+          {/* 1. Name first */}
+          <h1 className="text-[clamp(2.6rem,8vw,6rem)] font-black leading-none tracking-tighter text-center relative z-10">
+            {'KAZI'.split('').map((l, i) => (
+              <motion.span key={'k'+i} initial={{ y: 70, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.15 + i * 0.09, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="inline-block">{l}</motion.span>
+            ))}
+            <span className="inline-block w-4" />
+            {'KOMOL'.split('').map((l, i) => (
+              <motion.span key={'m'+i} initial={{ y: 70, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.55 + i * 0.09, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="inline-block text-brand-emerald">{l}</motion.span>
+            ))}
+          </h1>
+
+          {/* 2. PORTFOLIO words */}
+          <div aria-hidden="true" className="flex justify-center whitespace-nowrap text-[clamp(3rem,12vw,10rem)] font-black leading-none tracking-tighter text-transparent relative z-0 -mt-2"
+            style={{ WebkitTextStroke: '2px rgba(16,185,129,0.55)' }}>
+            {'PORTFOLIO'.split('').map((l, i) => (
+              <motion.span key={i} initial={{ y: 110, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 1.25 + i * 0.09, duration: 0.65, ease: [0.22, 1, 0.36, 1] }} className="inline-block">{l}</motion.span>
+            ))}
+          </div>
+
+          {/* 3. Image comes */}
+          <motion.img
+            src={portfolioCover}
+            alt="Kazi Komol portfolio cover"
+            initial={{ opacity: 0, y: 90, scale: 0.92, clipPath: 'inset(16% 10% 16% 10% round 24px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
+            transition={{ delay: 2.3, duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-2xl rounded-3xl border border-brand-emerald/40 shadow-[0_0_70px_rgba(16,185,129,0.4)] -mt-[6vw]"
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
 const Hero = () => {
   const containerRef = useRef(null);
   const titleRef = useRef(null);
@@ -95,11 +147,13 @@ const Hero = () => {
   ];
 
   return (
+    <>
+    <IntroOverlay />
     <header
       ref={containerRef}
       className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-12 overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto flex flex-col items-center justify-center relative z-10 w-full">
+      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center relative z-10 w-full">
 
         {/* Name Title */}
         <h1 ref={titleRef} className="text-[clamp(3.2rem,8vw,6.5rem)] font-black leading-[0.95] tracking-tighter mb-4 perspective-1000">
@@ -114,63 +168,6 @@ const Hero = () => {
           <span className="w-6 h-[1px] bg-brand-emerald/50"></span>
         </h2>
 
-
-        {/* Animated background words */}
-        <div aria-hidden="true" className="pointer-events-none select-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[130vw] z-0 overflow-hidden">
-          <motion.div
-            initial={{ x: '4%' }}
-            animate={{ x: ['4%', '-4%', '4%'] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex justify-center whitespace-nowrap text-[clamp(5rem,16vw,15rem)] font-black leading-none tracking-tighter text-transparent"
-            style={{ WebkitTextStroke: '2px rgba(16,185,129,0.28)' }}
-          >
-            {'PORTFOLIO'.split('').map((letter, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: 120, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.7 + i * 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </motion.div>
-          <motion.div
-            initial={{ x: '-3%' }}
-            animate={{ x: ['-3%', '3%', '-3%'] }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex justify-center whitespace-nowrap text-[clamp(2.5rem,7vw,6rem)] font-black leading-none tracking-tight text-brand-emerald/10"
-          >
-            {'DEVELOPER · DESIGNER · DEVELOPER · DESIGNER'.split('').map((letter, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: 60, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1.1 + i * 0.03, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block"
-              >
-                {letter === ' ' ? '\u00A0' : letter}
-              </motion.span>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Portfolio cover image — arrives after name and background words */}
-        <motion.div
-          initial={{ opacity: 0, y: 90, scale: 0.94, clipPath: 'inset(18% 8% 18% 8% round 24px)' }}
-          animate={{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
-          transition={{ delay: 1.5, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 w-full max-w-2xl mb-8"
-        >
-          <motion.img
-            src={portfolioCover}
-            alt="Kazi Komol — Full-Stack Developer & UI/UX Designer portfolio cover"
-            className="w-full rounded-3xl border border-brand-emerald/40 shadow-[0_0_60px_rgba(16,185,129,0.35)]"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2.8 }}
-          />
-        </motion.div>
 
         {/* Dynamic Typewriter Animation */}
         <div ref={subtitleRef} className="mb-10 min-h-[3.5rem] flex items-center justify-center">
@@ -238,6 +235,7 @@ const Hero = () => {
         ))}
       </div>
     </header>
+    </>
   );
 };
 
