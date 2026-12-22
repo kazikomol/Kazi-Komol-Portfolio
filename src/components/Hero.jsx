@@ -72,13 +72,13 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: -30, letterSpacing: '0.6em' }}
             animate={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
             transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[13%] left-0 right-0 text-center text-white font-bold uppercase text-[clamp(0.8rem,2.6vw,1.9rem)] z-20 px-4"
+            className="absolute top-[17%] left-0 right-0 text-center text-white font-bold uppercase text-[clamp(0.8rem,2.6vw,1.9rem)] z-20 px-4"
           >
             Full-Stack Developer &amp; UI/UX Designer
           </motion.p>
 
           {/* Giant PORTFOLIO behind */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-[24%] flex justify-center whitespace-nowrap z-10 select-none">
+          <div aria-hidden="true" className="absolute inset-x-0 top-[27%] flex justify-center whitespace-nowrap z-10 select-none">
             {'PORTFOLIO'.split('').map((l, i) => (
               <motion.span
                 key={i}
@@ -98,7 +98,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, x: 40, rotate: -8 }}
             animate={{ opacity: 1, x: 0, rotate: -6 }}
             transition={{ delay: 2.6, duration: 0.7, ease: 'easeOut' }}
-            className="absolute top-[30%] right-[16%] z-30 text-white italic font-serif text-[clamp(1rem,2.4vw,1.8rem)] hidden sm:block"
+            className="absolute top-[24%] right-[10%] z-30 text-white italic font-serif text-[clamp(1rem,2.4vw,1.8rem)] hidden sm:block"
           >
             Hi, I&apos;m Kazi Komol
           </motion.p>
@@ -110,7 +110,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: 180, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 h-[72vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
+            className="absolute bottom-0 left-0 right-0 mx-auto z-20 h-[72vh] w-auto max-w-[92vw] object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
           />
         </motion.div>
       )}
