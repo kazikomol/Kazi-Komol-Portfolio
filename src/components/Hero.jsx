@@ -161,7 +161,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 90, scale: 0.94, clipPath: 'inset(18% 8% 18% 8% round 24px)' }}
           animate={{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
           transition={{ delay: 1.5, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 w-full max-w-3xl mb-10"
+          className="relative z-10 w-full max-w-2xl mb-8"
         >
           <motion.img
             src={portfolioCover}
