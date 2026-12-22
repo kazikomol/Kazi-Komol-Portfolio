@@ -85,6 +85,14 @@ const IntroOverlay = () => {
               >{l}</motion.span>
             ))}
           </div>
+          <motion.p
+            initial={{ opacity: 0, x: 40, rotate: -8 }}
+            animate={{ opacity: 1, x: 0, rotate: -6 }}
+            transition={{ delay: 2.6, duration: 0.7, ease: 'easeOut' }}
+            className="absolute top-[24%] right-[10%] z-30 text-white italic font-serif text-[clamp(1rem,2.4vw,1.8rem)] hidden sm:block"
+          >
+            Hi, I&apos;m Kazi Komol
+          </motion.p>
           <motion.div aria-hidden="true"
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: [0, 1, 0.75, 1], scale: [0.7, 1.05, 0.98, 1.05] }}
