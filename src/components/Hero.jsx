@@ -61,6 +61,10 @@ const IntroOverlay = () => {
     return true;
   });
   useEffect(() => {
+    if (!show && window.location.hash) {
+      const el = document.querySelector(window.location.hash);
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 350);
+    }
     if (!show) return;
     try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
     const t = setTimeout(() => setShow(false), 5200);
