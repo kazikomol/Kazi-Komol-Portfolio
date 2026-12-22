@@ -81,7 +81,7 @@ const IntroOverlay = () => {
                 initial={{ y: 160, opacity: 0, rotateX: -60 }}
                 animate={{ y: 0, opacity: 1, rotateX: 0 }}
                 transition={{ delay: 0.8 + i * 0.09, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block font-black leading-none tracking-tighter text-[#0cc46e] text-[clamp(4.5rem,16.5vw,16rem)]"
+                className="inline-block font-black leading-none tracking-tighter text-[#14b982] text-[clamp(4.5rem,16.5vw,16rem)]"
               >{l}</motion.span>
             ))}
           </div>
