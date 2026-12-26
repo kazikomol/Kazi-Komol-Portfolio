@@ -84,7 +84,7 @@ const IntroOverlay = () => {
       {show && (
         <motion.div
           className="fixed inset-0 z-[100] overflow-hidden"
-          style={{ background: 'radial-gradient(ellipse at 50% 68%, #17613c 0%, #0a3d27 30%, #052417 52%, #020a06 78%, #010302 100%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 68%, #0f4d2f 0%, #072e1d 30%, #041a10 52%, #020a06 78%, #010302 100%)' }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
@@ -99,7 +99,7 @@ const IntroOverlay = () => {
           <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[26%] sm:top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
             {'PORTFOLIO'.split('').map((l, i) => (
               <span key={i}
-                className="intro-letter inline-block leading-none tracking-normal text-[#14b982] text-[13.5vw] sm:text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '3px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
+                className="intro-letter inline-block leading-none tracking-normal text-[#1ad69c] text-[13.5vw] sm:text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '3px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
               >{l}</span>
             ))}
           </div>
@@ -124,7 +124,7 @@ const IntroOverlay = () => {
             initial={{ opacity: 0, y: 180, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-[4%] left-0 right-0 mx-auto z-20 h-[58vh] sm:h-[74vh] w-auto max-w-[86vw] sm:max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)]"
+            className="absolute bottom-[4%] left-0 right-0 mx-auto z-20 h-[58vh] sm:h-[74vh] w-auto max-w-[86vw] sm:max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)] contrast-[1.08] saturate-[1.06]"
           />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[55%] z-[25] pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.78) 38%, rgba(0,0,0,0.35) 68%, transparent 100%)' }} />
         </motion.div>
