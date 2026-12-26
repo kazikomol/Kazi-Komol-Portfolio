@@ -271,3 +271,5 @@ const Hero = () => {
 };
 
 export default Hero;
+
+// intro portrait update
