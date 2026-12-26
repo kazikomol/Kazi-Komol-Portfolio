@@ -204,7 +204,7 @@ const Hero = () => {
         <div ref={subtitleRef} className="mb-10 min-h-[3.5rem] flex items-center justify-center">
           <Typewriter words={titles} />
         </div>
-        <p ref={subtitleRef} className="text-gray-400 text-lg md:text-xl max-w-lg mb-12 leading-relaxed">
+        <p ref={subtitleRef} className="text-gray-200 text-lg md:text-xl max-w-lg mb-12 leading-relaxed">
           I build full-stack web applications and design user-friendly interfaces.
           Currently seeking my <span className="text-white italic">first internship</span> in Dhaka or remote.
         </p>

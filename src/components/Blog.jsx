@@ -111,7 +111,7 @@ const Blog = () => {
                 <h1 className="text-6xl md:text-8xl font-extrabold tracking-tighter mb-6">
                   My <span className="text-brand-emerald italic">Blog</span>
                 </h1>
-                <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
                   Stories from my volunteer journey in event & operations — the events I helped run, the partners I worked with, and what each experience taught me.
                 </p>
               </div>
@@ -135,12 +135,12 @@ const Blog = () => {
                     <div className="p-8 sm:p-10">
                     <div className="flex flex-wrap items-center gap-3 mb-6">
                       <span className="text-[10px] font-black text-brand-emerald tracking-[0.3em] uppercase px-3 py-1 bg-brand-emerald/10 rounded-full">{post.category}</span>
-                      <span className="text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase">{post.role}</span>
+                      <span className="text-[10px] font-bold text-gray-300 tracking-[0.2em] uppercase">{post.role}</span>
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight mb-4 group-hover:text-brand-emerald transition-colors duration-500">
                       {post.title}
                     </h2>
-                    <p className="text-gray-400 leading-relaxed mb-8">{post.excerpt}</p>
+                    <p className="text-gray-200 leading-relaxed mb-8">{post.excerpt}</p>
                     <span className="inline-flex items-center gap-3 text-white font-black text-xs tracking-[0.3em] uppercase">
                       Read Story
                       <span className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center group-hover:border-brand-emerald group-hover:bg-brand-emerald group-hover:text-black transition-all duration-500">
@@ -163,7 +163,7 @@ const Blog = () => {
             >
               <button
                 onClick={() => setSelected(null)}
-                className="inline-flex items-center gap-3 text-gray-400 hover:text-brand-emerald font-black text-xs tracking-[0.3em] uppercase mb-12 transition-colors interactive"
+                className="inline-flex items-center gap-3 text-gray-200 hover:text-brand-emerald font-black text-xs tracking-[0.3em] uppercase mb-12 transition-colors interactive"
               >
                 <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
                 All Stories
@@ -171,7 +171,7 @@ const Blog = () => {
 
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span className="text-[10px] font-black text-brand-emerald tracking-[0.3em] uppercase px-3 py-1 bg-brand-emerald/10 rounded-full">{selected.category}</span>
-                <span className="text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase">{selected.role}</span>
+                <span className="text-[10px] font-bold text-gray-300 tracking-[0.2em] uppercase">{selected.role}</span>
               </div>
 
               <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-none mb-10">
@@ -184,7 +184,7 @@ const Blog = () => {
                     <img src={selected.image} alt={selected.imageAlt || selected.title} className="w-full max-h-[520px] object-cover" />
                   </div>
                   {selected.imageCaption && (
-                    <figcaption className="text-gray-500 text-sm mt-3 text-center">{selected.imageCaption}</figcaption>
+                    <figcaption className="text-gray-300 text-sm mt-3 text-center">{selected.imageCaption}</figcaption>
                   )}
                 </figure>
               )}

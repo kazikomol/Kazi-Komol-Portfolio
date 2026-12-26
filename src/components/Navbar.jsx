@@ -103,7 +103,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400 relative">
+        <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-200 relative">
           {navItems.map((item) => {
             const active = isActive(item.path, item.hash);
             const isHashLink = !!item.hash;
@@ -150,7 +150,7 @@ const Navbar = () => {
 
         {/* Mobile Hamburger Button */}
         <button
-          className="md:hidden text-gray-400 hover:text-white focus:outline-none interactive"
+          className="md:hidden text-gray-200 hover:text-white focus:outline-none interactive"
           onClick={toggleMenu}
           aria-label="Toggle menu"
         >
@@ -173,7 +173,7 @@ const Navbar = () => {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-[#090E14]/95 backdrop-blur-xl border-b border-white/5 absolute w-full top-20 left-0 shadow-lg overflow-hidden"
           >
-            <div className="flex flex-col px-6 py-6 space-y-4 text-center text-sm font-medium text-gray-400">
+            <div className="flex flex-col px-6 py-6 space-y-4 text-center text-sm font-medium text-gray-200">
               {navItems.map((item) => (
                 item.hash ? (
                   <a key={item.name} className={`hover:text-white transition-colors block py-2 ${isActive(item.path, item.hash) ? 'text-brand-emerald' : ''}`} onClick={closeMenu} href={`${item.path}${item.hash}`}>{item.name}</a>

@@ -84,7 +84,7 @@ const Experience = () => {
                   <div className="absolute -left-[32px] top-[6px] w-[15px] h-[15px] bg-brand-dark border-2 border-brand-emerald rounded-full z-20"></div>
                   <p className="text-brand-emerald text-[10px] font-black uppercase tracking-widest mb-2">{item.date}</p>
                   <h4 className="text-xl font-bold text-white mb-1">{item.title}</h4>
-                  <p className="text-gray-500 text-sm">{item.org}</p>
+                  <p className="text-gray-300 text-sm">{item.org}</p>
                 </motion.div>
               ))}
             </div>
@@ -115,8 +115,8 @@ const Experience = () => {
                   <div className="absolute -left-[32px] top-[6px] w-[15px] h-[15px] bg-brand-dark border-2 border-brand-emerald rounded-full z-20"></div>
                   <p className="text-brand-emerald text-[10px] font-black uppercase tracking-widest mb-2">{item.date}</p>
                   <h4 className="text-xl font-bold text-white mb-1">{item.title}</h4>
-                  <p className="text-gray-500 text-sm">{item.org}</p>
-                  {item.desc && <p className="text-gray-400 text-sm leading-relaxed mt-2 max-w-md">{item.desc}</p>}
+                  <p className="text-gray-300 text-sm">{item.org}</p>
+                  {item.desc && <p className="text-gray-200 text-sm leading-relaxed mt-2 max-w-md">{item.desc}</p>}
                 </motion.div>
               ))}
             </div>

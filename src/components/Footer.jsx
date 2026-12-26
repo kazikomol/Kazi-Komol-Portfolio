@@ -21,8 +21,8 @@ const Footer = () => {
           transition={{ delay: 0.2 }}
           className="text-center"
         >
-          <p className="text-[10px] text-gray-500 uppercase tracking-[0.4em] font-black mb-2">Developed by</p>
-          <p className="text-sm text-gray-400">© 2026 Kazi Komol. All rights reserved.</p>
+          <p className="text-[10px] text-gray-300 uppercase tracking-[0.4em] font-black mb-2">Developed by</p>
+          <p className="text-sm text-gray-200">© 2026 Kazi Komol. All rights reserved.</p>
         </motion.div>
 
         <div className="flex gap-6">
@@ -36,7 +36,7 @@ const Footer = () => {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[10px] font-black text-gray-500 tracking-widest interactive"
+              className="text-[10px] font-black text-gray-300 tracking-widest interactive"
             >
               {social.label}
             </motion.a>

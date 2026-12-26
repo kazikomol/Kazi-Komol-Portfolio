@@ -55,19 +55,19 @@ const ProjectCard = ({ project, onOpenModal }) => {
         <div className="space-y-8">
           <div className="flex items-center gap-4">
             <span className="text-[10px] font-black text-brand-emerald tracking-[0.5em] uppercase px-3 py-1 bg-brand-emerald/10 rounded-full">{year}</span>
-            {project.type && <span className="text-[10px] font-black text-gray-400 tracking-[0.3em] uppercase px-3 py-1 border border-white/10 rounded-full">{project.type}</span>}
+            {project.type && <span className="text-[10px] font-black text-gray-200 tracking-[0.3em] uppercase px-3 py-1 border border-white/10 rounded-full">{project.type}</span>}
             <div className="h-[1px] flex-grow bg-white/5"></div>
           </div>
 
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-black break-words tracking-tighter leading-none group-hover:text-brand-emerald transition-colors duration-500 uppercase">{title}</h3>
 
-          <p className="text-gray-400 text-lg leading-relaxed">
+          <p className="text-gray-200 text-lg leading-relaxed">
             {description}
           </p>
 
           <div className="flex flex-wrap gap-2">
             {stack.split(',').map((item, i) => (
-              <span key={i} className="text-[10px] font-bold text-gray-500 uppercase tracking-widest border border-white/5 px-4 py-1.5 rounded-full">{item.trim()}</span>
+              <span key={i} className="text-[10px] font-bold text-gray-300 uppercase tracking-widest border border-white/5 px-4 py-1.5 rounded-full">{item.trim()}</span>
             ))}
           </div>
 
@@ -93,7 +93,7 @@ const ProjectCard = ({ project, onOpenModal }) => {
             </a>
 
             {project.github && (
-              <a target='_blank' rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-brand-emerald font-black text-xs tracking-[0.3em] uppercase transition-colors interactive" href={project.github}>
+              <a target='_blank' rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-200 hover:text-brand-emerald font-black text-xs tracking-[0.3em] uppercase transition-colors interactive" href={project.github}>
                 <span>{project.githubLabel || 'GitHub'}</span>
               </a>
             )}

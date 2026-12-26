@@ -56,7 +56,7 @@ const Resume = () => {
         {/* Header */}
         <motion.div variants={itemVariants} className="text-center border-b border-white/8 pb-8 relative z-10">
           <h2 className="text-3xl font-bold text-white mb-5">KAZI ZAHIR AHAMED KOMOL</h2>
-          <p className="text-gray-400 text-sm md:text-base space-y-1 md:space-y-0 md:space-x-4 flex flex-col md:flex-row justify-center items-center">
+          <p className="text-gray-200 text-sm md:text-base space-y-1 md:space-y-0 md:space-x-4 flex flex-col md:flex-row justify-center items-center">
             <span>Dhaka, Bangladesh</span>
             <span className="hidden md:inline text-brand-emerald">•</span>
             <span>+880 1952-299873</span>
@@ -171,8 +171,8 @@ const Resume = () => {
             <div className="relative pl-6 border-l border-white/10">
               <div className="absolute w-3 h-3 bg-white/20 rounded-full -left-[6.5px] top-1.5"></div>
               <h4 className="text-lg font-bold text-white">Junior Executive</h4>
-              <div className="text-gray-400 text-sm mb-2">UIU APP Forum | Jul 2024 - Sep 2025 (Volunteer)</div>
-              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-600">
+              <div className="text-gray-200 text-sm mb-2">UIU APP Forum | Jul 2024 - Sep 2025 (Volunteer)</div>
+              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-300">
                 <li>Coordinated communications with guests, partners, and external stakeholders while supporting event operations.</li>
               </ul>
             </div>
@@ -180,8 +180,8 @@ const Resume = () => {
             <div className="relative pl-6 border-l border-white/10">
               <div className="absolute w-3 h-3 bg-white/20 rounded-full -left-[6.5px] top-1.5"></div>
               <h4 className="text-lg font-bold text-white">Campus Ambassador</h4>
-              <div className="text-gray-400 text-sm mb-2">UIU CSE FEST 2025 (Volunteer)</div>
-              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-600">
+              <div className="text-gray-200 text-sm mb-2">UIU CSE FEST 2025 (Volunteer)</div>
+              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-300">
                 <li>Promoted the fest on campus and through social media to drive student engagement and brand visibility.</li>
               </ul>
             </div>
@@ -189,8 +189,8 @@ const Resume = () => {
             <div className="relative pl-6 border-l border-white/10">
               <div className="absolute w-3 h-3 bg-white/20 rounded-full -left-[6.5px] top-1.5"></div>
               <h4 className="text-lg font-bold text-white">Event Volunteer</h4>
-              <div className="text-gray-400 text-sm mb-2">UIU CSE Project Show (Volunteer)</div>
-              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-600">
+              <div className="text-gray-200 text-sm mb-2">UIU CSE Project Show (Volunteer)</div>
+              <ul className="list-disc list-inside text-gray-300 space-y-1 marker:text-gray-300">
                 <li>Helped run project show events and supported participating student teams.</li>
               </ul>
             </div>

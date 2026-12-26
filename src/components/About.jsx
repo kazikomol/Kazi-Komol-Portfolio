@@ -86,10 +86,10 @@ const About = () => {
               </div>
 
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter leading-none">
-                Driven by a passion for solving <span className="text-brand-emerald">complex</span>, technical <span className="block overflow-hidden text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.3)] ">challenges</span>.
+                Driven by a passion for solving <span className="text-brand-emerald">complex</span>, technical <span className="block overflow-hidden text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.65)] ">challenges</span>.
               </h2>
 
-              <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+              <p className="text-gray-200 text-base md:text-lg leading-relaxed">
                 Hello! I am Kazi Zahir Ahamed Komol, a 4th-year Computer Science & Engineering student at United International University (UIU) in Dhaka, Bangladesh. I build full-stack web applications with JavaScript, React, Next.js, Node.js, and MongoDB, and I design interfaces in Figma — from user flows and wireframes to interactive prototypes. Outside the classroom, I serve as Co-Head of Event & Operations at the UIU APP Forum, leading volunteer teams and coordinating external partners for large university events. I am a fresher seeking my first internship where I can contribute real development, design, and operations skills and grow with a team.
               </p>
             </div>
@@ -115,7 +115,7 @@ const About = () => {
                       </svg>
                     </div>
                     <h3 className="text-lg font-bold text-white">{card.title}</h3>
-                    <p className="text-xs text-gray-400 leading-relaxed">{card.desc}</p>
+                    <p className="text-xs text-gray-200 leading-relaxed">{card.desc}</p>
                   </div>
                 ))}
               </div>

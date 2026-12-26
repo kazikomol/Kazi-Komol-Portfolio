@@ -40,7 +40,7 @@ const ProjectModal = ({ project, onClose }) => {
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-emerald hover:bg-brand-emerald/20 transition-all duration-300 interactive z-20"
+          className="absolute top-6 right-6 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-200 hover:text-white hover:border-brand-emerald hover:bg-brand-emerald/20 transition-all duration-300 interactive z-20"
           aria-label="Close modal"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -182,7 +182,7 @@ const ProjectModal = ({ project, onClose }) => {
 
           <button
             onClick={onClose}
-            className="text-xs uppercase tracking-widest text-gray-500 hover:text-white transition-colors"
+            className="text-xs uppercase tracking-widest text-gray-300 hover:text-white transition-colors"
           >
             Close Window [ESC]
           </button>
