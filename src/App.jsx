@@ -1,13 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
-import Blog from './components/Blog';
-import Resume from './components/Resume';
+const Blog = lazy(() => import('./components/Blog'));
+const Resume = lazy(() => import('./components/Resume'));
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import PageReveal from './components/PageReveal';
 
@@ -28,14 +27,14 @@ const AnimatedRoutes = () => {
       infinite: false,
     });
 
+    let rafId;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-
-    requestAnimationFrame(raf);
-
+    rafId = requestAnimationFrame(raf);
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
     };
   }, []);
@@ -43,11 +42,13 @@ const AnimatedRoutes = () => {
   return (
     <AnimatePresence mode="wait">
 
+      <Suspense fallback={null}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/resume" element={<Resume />} />
       </Routes>
+      </Suspense>
     </AnimatePresence>
   );
 };
@@ -58,7 +59,6 @@ function App() {
       <PageReveal />
       <div className="relative min-h-screen noise-overlay">
         <div className="bg-glow" />
-        <CustomCursor />
         <ScrollProgress />
         <Navbar />
         <AnimatedRoutes />
