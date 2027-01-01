@@ -1,86 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
 
 const CustomCursor = () => {
-  const [isHovering, setIsHovering] = useState(false);
-  
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { damping: 35, stiffness: 750 };
-  const cursorX = useSpring(mouseX, springConfig);
-  const cursorY = useSpring(mouseY, springConfig);
-
+  const dotRef = useRef(null);
+  const ringRef = useRef(null);
   useEffect(() => {
-    const updateMousePosition = (e) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    let x = -100, y = -100, rx = -100, ry = -100, raf;
+    const move = (e) => { x = e.clientX; y = e.clientY; };
+    const loop = () => {
+      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+      if (dotRef.current) dotRef.current.style.transform = `translate(${x - 4}px, ${y - 4}px)`;
+      if (ringRef.current) ringRef.current.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      raf = requestAnimationFrame(loop);
     };
-
-    const handleMouseOver = (e) => {
-      const target = e.target;
-      const isInteractive = 
-        target.tagName === 'A' || 
-        target.tagName === 'BUTTON' || 
-        target.closest('a') || 
-        target.closest('button') || 
-        target.classList.contains('interactive');
-      
-      setIsHovering(isInteractive);
-    };
-
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
-
-    return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
-    };
-  }, [mouseX, mouseY]);
-
+    window.addEventListener('mousemove', move, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => { window.removeEventListener('mousemove', move); cancelAnimationFrame(raf); };
+  }, []);
   return (
     <>
-      {/* Main Dot */}
-      <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 bg-brand-emerald rounded-full pointer-events-none z-[100] hidden md:block"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-      />
-      
-      {/* Outer Ring */}
-      <motion.div
-        className="fixed top-0 left-0 border border-brand-emerald/30 rounded-full pointer-events-none z-[99] hidden md:block"
-        animate={{
-          width: isHovering ? 60 : 32,
-          height: isHovering ? 60 : 32,
-          backgroundColor: isHovering ? 'rgba(16, 185, 129, 0.05)' : 'rgba(16, 185, 129, 0)',
-          borderColor: isHovering ? 'rgba(16, 185, 129, 0.6)' : 'rgba(16, 185, 129, 0.3)',
-        }}
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        transition={{ type: 'spring', damping: 22, stiffness: 250 }}
-      />
-
-      {/* Subtle Glow */}
-      <motion.div
-        className="fixed top-0 left-0 w-32 h-32 bg-brand-emerald/10 rounded-full blur-2xl pointer-events-none z-[98] hidden md:block"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-      />
+      <div ref={ringRef} aria-hidden="true" className="fixed top-0 left-0 z-[200] pointer-events-none hidden md:block h-9 w-9 rounded-full border border-emerald-400/70 will-change-transform" />
+      <div ref={dotRef} aria-hidden="true" className="fixed top-0 left-0 z-[200] pointer-events-none hidden md:block h-2 w-2 rounded-full bg-emerald-400 will-change-transform" />
     </>
   );
 };
-
 export default CustomCursor;
