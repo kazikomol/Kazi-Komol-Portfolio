@@ -55,9 +55,7 @@ let introPlayedOnce = false;
 const IntroOverlay = () => {
   const [show, setShow] = useState(() => {
     if (introPlayedOnce) return false;
-    try {
-      if (window.location.hash) return false;
-    } catch (e) {}
+    try { if (window.location.hash) return false; } catch (e) {}
     introPlayedOnce = true;
     return true;
   });
@@ -67,64 +65,37 @@ const IntroOverlay = () => {
       if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 350);
     }
     if (!show) return;
-    const t = setTimeout(() => setShow(false), 5200);
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.intro-letter', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.7, stagger: 0.06, ease: 'power2.out' });
-      gsap.to('.intro-letter', { webkitTextStrokeColor: '#ffffff', filter: 'drop-shadow(0 0 18px rgba(125,255,220,0.95)) drop-shadow(0 6px 22px rgba(20,185,130,0.55))', duration: 0.9, delay: 2.2, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: 3, yoyo: true });
-      gsap.fromTo('.intro-letter',
-        { textShadow: '0 0 0px rgba(20,185,130,0)' },
-        { textShadow: '0 0 42px rgba(20,185,130,0.55)', duration: 1.6, delay: 1.8, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    });
-    return () => { clearTimeout(t); ctx.revert(); };
+    const t = setTimeout(() => setShow(false), 4200);
+    return () => clearTimeout(t);
   }, [show]);
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
-          className="fixed inset-0 z-[100] overflow-hidden"
-          style={{ background: 'radial-gradient(ellipse at 50% 68%, #0f4d2f 0%, #072e1d 30%, #041a10 52%, #020a06 78%, #010302 100%)' }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <motion.p
-            initial={{ opacity: 0, y: -30, letterSpacing: '0.6em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.38em' }}
-            transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[11%] left-0 right-0 text-center text-white/95 font-medium uppercase text-[0.65rem] leading-relaxed sm:text-[clamp(0.8rem,1.7vw,1.45rem)] z-[18] px-6" style={{ fontFamily: "'Oswald', sans-serif" }}
-          >
-            Full-Stack Developer &amp; UI/UX Designer
-          </motion.p>
-          <div aria-hidden="true" className="intro-word absolute inset-x-0 top-[26%] sm:top-[23%] flex justify-center whitespace-nowrap z-10 select-none origin-top scale-y-[1.45]">
-            {'PORTFOLIO'.split('').map((l, i) => (
-              <span key={i}
-                className="intro-letter inline-block leading-none tracking-normal text-[#0a7a52] text-[13.5vw] sm:text-[clamp(5.5rem,21vw,21rem)]" style={{ fontFamily: "'Anton', sans-serif", opacity: 0, WebkitTextStroke: '3px rgba(190,255,235,1)', paintOrder: 'stroke fill' }}
-              >{l}</span>
-            ))}
+        <motion.div className="fixed inset-0 z-[100] overflow-hidden bg-[#060c0e]"
+          exit={{ y: '-100%' }} transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}>
+          <motion.div aria-hidden="true" initial={{ x: '45%' }} animate={{ x: 0 }} transition={{ duration: 0.9, ease: [0.22,1,0.36,1] }}
+            className="absolute inset-y-0 right-0 w-[62%] sm:w-[52%] bg-[#085034]"
+            style={{ clipPath: 'polygon(28% 0, 100% 0, 100% 100%, 0 100%)' }} />
+          <motion.div aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.6 }}
+            className="absolute inset-y-0 right-0 w-[62%] sm:w-[52%]"
+            style={{ clipPath: 'polygon(26.2% 0, 28% 0, 1.8% 100%, 0 100%)', background: '#14dcA0' }} />
+          <div className="absolute left-[6%] top-[12%] sm:top-[14%] z-20">
+            <motion.h1 initial={{ opacity: 0, x: -70 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, duration: 0.8, ease: [0.22,1,0.36,1] }}
+              className="text-white leading-[0.88] text-[22vw] sm:text-[clamp(6rem,15vw,15rem)]" style={{ fontFamily: "'Anton', sans-serif" }}>PORT</motion.h1>
+            <motion.h1 initial={{ opacity: 0, x: -70 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45, duration: 0.8, ease: [0.22,1,0.36,1] }}
+              className="text-[#10b981] leading-[0.88] text-[22vw] sm:text-[clamp(6rem,15vw,15rem)]" style={{ fontFamily: "'Anton', sans-serif" }}>FOLIO</motion.h1>
+            <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.7 }}
+              className="mt-6 text-white/95 uppercase tracking-wide text-sm sm:text-2xl" style={{ fontFamily: "'Oswald', sans-serif" }}>
+              Kazi Komol • Developer &amp; Designer
+            </motion.p>
+            <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, duration: 0.7 }}
+              className="mt-2 text-gray-300 text-sm sm:text-xl" style={{ fontFamily: "'Oswald', sans-serif" }}>
+              Dhaka, Bangladesh • 2027
+            </motion.p>
           </div>
-          <motion.p
-            initial={{ opacity: 0, x: 40, rotate: -8 }}
-            animate={{ opacity: 1, x: 0, rotate: -6 }}
-            transition={{ delay: 2.6, duration: 0.7, ease: 'easeOut' }}
-            className="absolute top-[24%] right-[10%] z-30 text-white italic font-serif text-[clamp(1rem,2.4vw,1.8rem)] hidden sm:block"
-          >
-            Hi, I&apos;m Kazi Komol
-          </motion.p>
-          <motion.div aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: [0, 1, 0.75, 1], scale: [0.7, 1.05, 0.98, 1.05] }}
-            transition={{ delay: 1.7, duration: 3.2, repeat: 1, repeatType: 'mirror', ease: 'easeInOut' }}
-            className="absolute bottom-[2%] left-0 right-0 mx-auto z-[15] h-[68vh] w-[68vh] max-w-[92vw] rounded-full"
-            style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.55) 0%, rgba(16,185,129,0.28) 42%, rgba(16,185,129,0.08) 62%, transparent 72%)', filter: 'blur(6px)' }}
-          />
-          <motion.img
-            src={heroCutout}
-            alt="Kazi Komol"
-            initial={{ opacity: 0, y: 180, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ delay: 1.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-[4%] left-0 right-0 mx-auto z-20 h-[58vh] sm:h-[74vh] w-auto max-w-[86vw] sm:max-w-[92vw] object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.55)] contrast-[1.08] saturate-[1.06]"
-          />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[55%] z-[25] pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.78) 38%, rgba(0,0,0,0.35) 68%, transparent 100%)' }} />
+          <motion.img src={heroCutout} alt="Kazi Komol"
+            initial={{ opacity: 0, x: 110 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55, duration: 1.0, ease: [0.22,1,0.36,1] }}
+            className="absolute bottom-0 right-0 z-10 h-[62vh] sm:h-[90vh] w-auto max-w-[78vw] sm:max-w-[58vw] object-contain" />
         </motion.div>
       )}
     </AnimatePresence>
