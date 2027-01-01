@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePres
 import studynookImg from '../assets/studynook-cover.svg';
 import turfhubImg from '../assets/turfhub-cover.svg';
 import sparrsoImg from '../assets/sparrso-cover.svg';
-import project1Img from '../assets/Project-1.png';
+import project1Img from '../assets/project-tiles.jpg';
 import ProjectModal from './ProjectModal';
 
 

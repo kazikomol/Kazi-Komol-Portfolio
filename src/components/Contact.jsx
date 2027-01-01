@@ -70,7 +70,7 @@ const Contact = () => {
             </span>
 
             {/* Hollow / Border-only text */}
-            <span className="block overflow-hidden text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.3)] italic">
+            <span className="block overflow-hidden text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.65)] italic">
               <span className="block">SOMETHING</span>
             </span>
 
@@ -81,25 +81,25 @@ const Contact = () => {
 
           <div className="space-y-8 pt-8">
             <div className="group interactive cursor-pointer w-fit">
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2">Email Me</p>
+              <p className="text-[10px] text-gray-300 uppercase tracking-widest font-bold mb-2">Email Me</p>
               <h3 className="text-2xl md:text-3xl font-bold group-hover:text-brand-emerald transition-colors duration-300">kazikomol2@gmail.com</h3>
             </div>
 
             <div className="group interactive cursor-pointer w-fit">
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2">Call Me</p>
+              <p className="text-[10px] text-gray-300 uppercase tracking-widest font-bold mb-2">Call Me</p>
               <h3 className="text-2xl md:text-3xl font-bold group-hover:text-brand-emerald transition-colors duration-300">+8801952299873</h3>
             </div>
           </div>
 
           {/* Social Media Links Section with Section Title */}
           <div className="pt-12 border-t border-white/5 space-y-4">
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Social Profiles</p>
+            <p className="text-[10px] text-gray-300 uppercase tracking-widest font-bold">Social Profiles</p>
             <div className="flex gap-8">
               {[
                 { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kazi-komol/' },
                 { label: 'GitHub', href: 'https://github.com/kazikomol' },
               ].map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 hover:text-brand-emerald transition-colors interactive">
+                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-[0.2em] text-gray-300 hover:text-brand-emerald transition-colors interactive">
                   {social.label}
                 </a>
               ))}
@@ -116,7 +116,7 @@ const Contact = () => {
         >
           <form className="space-y-10" onSubmit={handleSubmit}>
             <motion.div variants={itemVariants} className="space-y-3 group">
-              <label className="text-[10px] uppercase tracking-widest text-gray-500 font-black group-focus-within:text-brand-emerald transition-colors">Name</label>
+              <label className="text-[10px] uppercase tracking-widest text-gray-300 font-black group-focus-within:text-brand-emerald transition-colors">Name</label>
               <input
                 required
                 className="w-full bg-transparent border-b border-white/5 focus:border-brand-emerald py-4 text-xl outline-none transition-all interactive"
@@ -126,7 +126,7 @@ const Contact = () => {
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-3 group">
-              <label className="text-[10px] uppercase tracking-widest text-gray-500 font-black group-focus-within:text-brand-emerald transition-colors">Email</label>
+              <label className="text-[10px] uppercase tracking-widest text-gray-300 font-black group-focus-within:text-brand-emerald transition-colors">Email</label>
               <input
                 required
                 className="w-full bg-transparent border-b border-white/5 focus:border-brand-emerald py-4 text-xl outline-none transition-all interactive"
@@ -136,7 +136,7 @@ const Contact = () => {
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-3 group">
-              <label className="text-[10px] uppercase tracking-widest text-gray-500 font-black group-focus-within:text-brand-emerald transition-colors">Message</label>
+              <label className="text-[10px] uppercase tracking-widest text-gray-300 font-black group-focus-within:text-brand-emerald transition-colors">Message</label>
               <textarea
                 required
                 className="w-full bg-transparent border-b border-white/5 focus:border-brand-emerald py-4 text-xl outline-none transition-all interactive resize-none"
@@ -168,7 +168,7 @@ const Contact = () => {
           x: [0, 100, 0],
           y: [0, -50, 0],
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 20, repeat: 0, ease: "linear" }}
         className="absolute -bottom-1/2 -right-1/4 w-full h-full bg-brand-emerald/5 rounded-full blur-[150px] -z-10"
       />
     </section>

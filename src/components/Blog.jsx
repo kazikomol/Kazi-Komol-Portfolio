@@ -88,7 +88,7 @@ const Blog = () => {
     <div className="relative pt-32 pb-24 px-6 max-w-7xl mx-auto min-h-[80vh] overflow-hidden">
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.25, 0.1] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 8, repeat: 0, ease: 'easeInOut' }}
         className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-brand-emerald/20 rounded-full blur-[100px] pointer-events-none mix-blend-screen z-0"
       />
 
@@ -181,7 +181,7 @@ const Blog = () => {
               {selected.image && (
                 <figure className="mb-10">
                   <div className="rounded-3xl overflow-hidden border border-white/10">
-                    <img src={selected.image} alt={selected.imageAlt || selected.title} className="w-full max-h-[520px] object-cover" />
+                    <img loading="lazy" decoding="async" src={selected.image} alt={selected.imageAlt || selected.title} className="w-full max-h-[520px] object-cover" />
                   </div>
                   {selected.imageCaption && (
                     <figcaption className="text-gray-300 text-sm mt-3 text-center">{selected.imageCaption}</figcaption>

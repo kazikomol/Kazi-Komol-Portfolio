@@ -134,7 +134,7 @@ const About = () => {
 
                 {/* Profile Image */}
                 <div className="relative w-full h-full rounded-3xl overflow-hidden bg-brand-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={profileImg}
                     alt="Kazi Komol"
                     className="w-full h-full object-cover scale-100 group-hover:scale-105 transition-all duration-700 ease-out"

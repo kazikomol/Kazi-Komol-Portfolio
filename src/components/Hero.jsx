@@ -2,9 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import portfolioCover from '../assets/portfolio-cover.jpg';
 import heroCutout from '../assets/hero-cutout.png';
-import signatureLogo from '../assets/signature-logo.png';
 
 const Typewriter = ({ words }) => {
   const [index, setIndex] = useState(0);
@@ -72,7 +70,7 @@ const IntroOverlay = () => {
     const t = setTimeout(() => setShow(false), 5200);
     const ctx = gsap.context(() => {
       gsap.fromTo('.intro-letter', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.7, stagger: 0.06, ease: 'power2.out' });
-      gsap.to('.intro-letter', { webkitTextStrokeColor: '#ffffff', filter: 'drop-shadow(0 0 18px rgba(125,255,220,0.95)) drop-shadow(0 6px 22px rgba(20,185,130,0.55))', duration: 0.9, delay: 2.2, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('.intro-letter', { webkitTextStrokeColor: '#ffffff', filter: 'drop-shadow(0 0 18px rgba(125,255,220,0.95)) drop-shadow(0 6px 22px rgba(20,185,130,0.55))', duration: 0.9, delay: 2.2, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: 3, yoyo: true });
       gsap.fromTo('.intro-letter',
         { textShadow: '0 0 0px rgba(20,185,130,0)' },
         { textShadow: '0 0 42px rgba(20,185,130,0.55)', duration: 1.6, delay: 1.8, stagger: 0.08, ease: 'sine.inOut', yoyo: true, repeat: -1 });
@@ -114,7 +112,7 @@ const IntroOverlay = () => {
           <motion.div aria-hidden="true"
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: [0, 1, 0.75, 1], scale: [0.7, 1.05, 0.98, 1.05] }}
-            transition={{ delay: 1.7, duration: 3.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+            transition={{ delay: 1.7, duration: 3.2, repeat: 1, repeatType: 'mirror', ease: 'easeInOut' }}
             className="absolute bottom-[2%] left-0 right-0 mx-auto z-[15] h-[68vh] w-[68vh] max-w-[92vw] rounded-full"
             style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.55) 0%, rgba(16,185,129,0.28) 42%, rgba(16,185,129,0.08) 62%, transparent 72%)', filter: 'blur(6px)' }}
           />
