@@ -9,6 +9,7 @@ const Resume = lazy(() => import('./components/Resume'));
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import PageReveal from './components/PageReveal';
+import CustomCursor from './components/CustomCursor';
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -57,6 +58,7 @@ function App() {
   return (
     <Router>
       <PageReveal />
+      <CustomCursor />
       <div className="relative min-h-screen noise-overlay">
         <div className="bg-glow" />
         <ScrollProgress />
